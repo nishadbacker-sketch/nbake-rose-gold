@@ -48,3 +48,6 @@
 @keyframes nbPulse{from{transform:scale(1);opacity:.8}to{transform:scale(3.2);opacity:0}}
 @media (max-width:820px){.nb-wrap{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.nb-cardwrap,.nb-plate,.nb-dessert,.nb-glass,.nb-shine::after,.nb-pulse{animation:none}.nb-slide{transition:none}.nb-line{animation:none;stroke-dashoffset:0}.nb-dot{animation:none;opacity:1}}
+
+/* Match the occasion collection background to the signature flavours rose gradient. */
+#occasions{background:linear-gradient(135deg,#f3cfc2 0%,#dea195 42%,#b9727c 100%)}
