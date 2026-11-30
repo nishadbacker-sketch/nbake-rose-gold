@@ -75,7 +75,7 @@
     cur = n;
     renderTabs();
     var old = stage.firstElementChild;
-    setTimeout(function(){if(old){old.style.setProperty('animation','none','important');old.style.transition='opacity 700ms ease';old.style.opacity='0';}setTimeout(function(){renderStage();busy=false;},old?700:0);},0);
+    setTimeout(function(){if(old){old.style.setProperty('animation','none','important');old.style.transition='opacity 1200ms ease';old.style.opacity='0';}setTimeout(function(){renderStage();busy=false;},old?1200:0);},0);
   }
 
   tabs.addEventListener('click', function (e) { var b = e.target.closest('.nb-tab'); if (b) go(+b.getAttribute('data-i')); });
@@ -92,7 +92,7 @@
     clearInterval(ticker); ticker = null;
     if (on) {
       if (!started) { renderStage(); started = true; }
-      if (!reduced) ticker = setInterval(function () { if (visible && !document.hidden && Date.now() - touched > 9000) go(cur + 1, true); }, 2700);
+      if (!reduced) ticker = setInterval(function () { if (visible && !document.hidden && Date.now() - touched > 9000) go(cur + 1, true); }, 3200);
     }
   }
   if ('IntersectionObserver' in window) {
