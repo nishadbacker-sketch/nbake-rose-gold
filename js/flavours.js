@@ -15,7 +15,7 @@
     var counter=document.getElementById('nbCounter'), picker=document.getElementById('nbPicker');
     if(counter) counter.textContent=String(cur+1).padStart(2,'0')+' / '+desserts.length;
     if(picker){if(!picker.options.length) desserts.forEach(function(d,i){picker.add(new Option(d.name,i));});picker.value=String(cur);}
-    if (addBtn) addBtn.textContent = 'Enquire on WhatsApp';
+    if (addBtn) addBtn.textContent = 'Order Now';
   }
   // White Forest is the reference for every visible cake width.
   var boundsCache = {};
@@ -84,7 +84,7 @@
   tabs.addEventListener('click', function (e) { var b = e.target.closest('.nb-tab'); if (b) go(+b.getAttribute('data-i')); });
   if (document.getElementById('nbPrev')) document.getElementById('nbPrev').addEventListener('click', function () { go(cur - 1); });
   if (document.getElementById('nbNext')) document.getElementById('nbNext').addEventListener('click', function () { go(cur + 1); });
-  if (addBtn) addBtn.addEventListener('click', function () { window.open('https://wa.me/917736342282?text='+encodeURIComponent('Hello N BAKE, I would like to enquire about '+desserts[cur].name), '_blank', 'noopener'); });
+  if (addBtn) addBtn.addEventListener('click', function () { window.open('https://wa.me/917736342282?text='+encodeURIComponent('Hello N BAKE, I would like to order '+desserts[cur].name), '_blank', 'noopener'); });
 
   var picker=document.getElementById('nbPicker');
   if(picker) picker.addEventListener('change',function(){go(Number(this.value),false);});
