@@ -78,7 +78,7 @@
     cur = n;
     renderTabs();
     var old = stage.firstElementChild;
-    setTimeout(function(){if(old){old.style.setProperty('animation','none','important');old.style.transition='opacity 1200ms ease';old.style.opacity='0';}setTimeout(function(){renderStage();busy=false;if(pending!==null){var next=pending;pending=null;go(next,false);}},old?1200:0);},0);
+    setTimeout(function(){if(old){old.style.setProperty('animation','none','important');old.style.transition=reduced?'none':'transform 1200ms cubic-bezier(.45,0,.55,1)';old.style.opacity='1';old.style.transform='translateX(-110%)';}setTimeout(function(){renderStage();busy=false;if(pending!==null){var next=pending;pending=null;go(next,false);}},old&&!reduced?1200:0);},0);
   }
 
   tabs.addEventListener('click', function (e) { var b = e.target.closest('.nb-tab'); if (b) go(+b.getAttribute('data-i')); });
