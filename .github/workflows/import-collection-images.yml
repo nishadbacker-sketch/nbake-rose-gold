@@ -1,0 +1,60 @@
+name: Import collection images
+on:
+  push:
+    paths:
+      - '.github/workflows/import-collection-images.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow requests
+      - name: Download and validate catalogue photos
+        run: |
+          python - <<'PY'
+          import json, pathlib, requests, io, re, concurrent.futures
+          from PIL import Image, ImageOps
+          p=pathlib.Path('collection.html')
+          s=p.read_text()
+          start=s.index('const data=')+len('const data=')
+          end=s.index(';const key=',start)
+          data=json.loads(s[start:end])
+          def download(task):
+              slug,i,url=task
+              if not url.startswith('https://'): return slug,i,url
+              for u in [url,re.sub(r'=w\d+$','',url)+'=w800',re.sub(r'=w\d+$','',url)]:
+                  try:
+                      response=requests.get(u,headers={'User-Agent':'Mozilla/5.0','Referer':'https://www.nbake.in/'},timeout=15)
+                      response.raise_for_status()
+                      im=ImageOps.exif_transpose(Image.open(io.BytesIO(response.content))).convert('RGB')
+                      if min(im.size)<180: continue
+                      im.thumbnail((900,900))
+                      path=pathlib.Path(f'assets/collections/{slug}/design-{i+1:02}.webp')
+                      path.parent.mkdir(parents=True,exist_ok=True)
+                      im.save(path,'WEBP',quality=88)
+                      return slug,i,str(path)
+                  except Exception: pass
+              return slug,i,None
+          tasks=[(slug,i,url) for slug,d in data.items() for i,url in enumerate(d['images'])]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              results=list(ex.map(download,tasks))
+          count=0
+          for slug,d in data.items():
+              local=[path for k,i,path in results if k==slug and path]
+              print(slug,len(local),'of',len(d['images']))
+              if local:
+                  d['images']=local
+                  count+=len(local)
+          if not count: raise SystemExit('No catalogue photos could be downloaded')
+          p.write_text(s[:start]+json.dumps(data,ensure_ascii=False)+s[end:])
+          PY
+      - name: Commit local catalogue assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collection.html assets/collections/
+          git diff --cached --quiet || git commit -m "Store validated catalogue photographs locally"
+          git push
