@@ -17,7 +17,7 @@
  audio.style.display="none";
  document.body.append(audio);
  const style=document.createElement("style");
- style.textContent="#nbake-mute-control{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border:1px solid #b98089;border-radius:24px;background:#fff7f5;color:#925962;font:500 12px Jost,sans-serif;line-height:1.2;cursor:pointer;box-shadow:0 3px 12px #57252c22}#nbake-mute-control svg{width:17px;height:17px;flex-shrink:0}#nbake-mute-control:focus-visible{outline:2px solid #925962;outline-offset:3px}@media(max-width:700px){#nbake-mute-control{right:10px;bottom:10px;padding:9px 11px}}";
+ style.textContent="#nbake-mute-control{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border:1px solid #b98089;border-radius:24px;background:#fff7f5;color:#925962;font:500 12px Jost,sans-serif;line-height:1.2;cursor:pointer;box-shadow:0 3px 12px #57252c22}#nbake-mute-control svg{width:17px;height:17px;flex-shrink:0}#nbake-mute-control:focus-visible{outline:2px solid #925962;outline-offset:3px}@media(max-width:700px){#nbake-mute-control{left:10px;bottom:10px;padding:9px 11px}}";
  document.head.append(style);
  const button=document.createElement("button");
  button.id="nbake-mute-control";button.type="button";
