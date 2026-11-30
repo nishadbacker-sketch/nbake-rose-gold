@@ -1,0 +1,87 @@
+name: Restore original Girls Cakes photographs
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-girls-cakes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: restore-girls-cakes
+  cancel-in-progress: false
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image tooling
+        run: pip install pillow requests
+      - name: Download and validate the approved original Girls collection
+        run: |
+          python - <<'PY'
+          import concurrent.futures, hashlib, io, json, pathlib, re
+          import requests
+          from PIL import Image,ImageOps
+          p=pathlib.Path('collection.html')
+          s=p.read_text(encoding='utf-8')
+          start=s.index('const data=')+len('const data=')
+          end=s.index(';const key=',start)
+          data=json.loads(s[start:end])
+          girls=data['girls']
+          original=girls.get('archivedImports') or {}
+          urls=original.get('images') or []
+          names=original.get('names') or []
+          if len(urls)<20 or len(urls)!=len(names):
+              raise SystemExit('Incomplete original Girls source archive; no changes made')
+          headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36','Referer':'https://www.nbake.in/home/girls'}
+          def fetch(item):
+              i,url=item
+              if not url.startswith('https://lh') or 'googleusercontent.com/' not in url:
+                  return i,None,'Untrusted source domain'
+              clean=re.sub(r'=w\\d+$','',url)
+              for target in [clean+'=w1200',clean+'=w800',url]:
+                  try:
+                      resp=requests.get(target,headers=headers,timeout=15)
+                      resp.raise_for_status()
+                      im=ImageOps.exif_transpose(Image.open(io.BytesIO(resp.content))).convert('RGB')
+                      if min(im.size)<180: raise ValueError('small photograph')
+                      im.thumbnail((1000,1000))
+                      out=io.BytesIO()
+                      im.save(out,'WEBP',quality=89,method=6)
+                      return i,out.getvalue(),None
+                  except Exception as e:
+                      error=str(e)
+              return i,None,error
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              images=sorted(pool.map(fetch,enumerate(urls)))
+          missing=[i+1 for i,blob,err in images if not blob]
+          if missing:
+              raise SystemExit('Original Girls photos unavailable at indexes '+str(missing)+'; catalogue unchanged')
+          target=pathlib.Path('assets/collections/girls')
+          target.mkdir(parents=True,exist_ok=True)
+          files=[]
+          seen=set()
+          for i,blob,_ in images:
+              digest=hashlib.sha256(blob).hexdigest()
+              if digest in seen: raise SystemExit('Duplicate Girls photograph at source index '+str(i+1))
+              seen.add(digest)
+              name=pathlib.Path(f'design-{i+1:02}.webp')
+              (target/name).write_bytes(blob)
+              files.append(str(target/name))
+          girls['images']=files
+          girls['names']=names
+          girls.pop('credits',None)
+          p.write_text(s[:start]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+s[end:],encoding='utf-8')
+          print('Restored',len(files),'original Girls photos with source-aligned cake names')
+          PY
+      - name: Commit complete collection
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collection.html assets/collections/girls/
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore 24 original named Girls Cakes from N BAKE source"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
