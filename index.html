@@ -117,23 +117,36 @@ html{scroll-padding-top:90px}
 .nb-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(45,23,29,.45);background:transparent;color:#2d171d;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .nb-arrow:hover{background:rgba(255,255,255,.35)}
 .nb-tab:focus-visible,.nb-add:focus-visible,.nb-arrow:focus-visible{outline:3px solid #2d171d;outline-offset:3px}
-.nb-stage{position:relative;z-index:1;width:100%;max-width:540px;margin:0 auto;overflow:hidden;padding:14px 0 6px}
-.nb-slide{animation:nbSlide .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes nbSlide{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
-.nb-glass{position:relative;margin:0 6%;padding:26px 24px 18px;border-radius:18px;text-align:center;background:linear-gradient(160deg,rgba(255,251,249,.82),rgba(255,238,233,.6));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);box-shadow:0 22px 44px rgba(90,40,50,.28),inset 0 1px 0 #fff;animation:nbFloat 5s ease-in-out infinite alternate}
+.nb-stage{position:relative;z-index:1;width:100%;max-width:540px;margin:0 auto;overflow:hidden;padding:24px 0 6px;perspective:1000px}
+.nb-slide{transition:transform .45s cubic-bezier(.5,0,.9,.4),opacity .45s ease}
+.nb-slide.nb-out{transform:translateX(-90%);opacity:0}
+.nb-cardwrap{transform-origin:50% 0;animation:nbCardIn .9s cubic-bezier(.16,1,.3,1) .35s both}
+@keyframes nbCardIn{from{opacity:0;transform:perspective(900px) rotateX(-75deg) translateY(-30px)}to{opacity:1;transform:none}}
+.nb-plate{animation:nbPlateIn 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes nbPlateIn{from{transform:translateX(380px);opacity:0}to{transform:translateX(0);opacity:1}}
+.nb-dessert{animation:nbBob 3.6s ease-in-out infinite alternate}
+@keyframes nbBob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.nb-line{stroke-dasharray:1;stroke-dashoffset:1;animation:nbDraw .8s ease-out .95s forwards}
+@keyframes nbDraw{to{stroke-dashoffset:0}}
+.nb-dot{opacity:0;transform-box:fill-box;transform-origin:center;animation:nbPop .45s cubic-bezier(.3,1.6,.5,1) 1.6s forwards}
+@keyframes nbPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.nb-glass{position:relative;margin:0 6%;padding:26px 24px 18px;border-radius:18px;text-align:center;background:linear-gradient(160deg,rgba(255,251,249,.82),rgba(255,238,233,.6));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);box-shadow:0 22px 44px rgba(90,40,50,.28),inset 0 1px 0 #fff;animation:nbSway 4.2s ease-in-out 1.3s infinite alternate}
+@keyframes nbSway{from{transform:perspective(900px) rotateY(-7deg) rotateX(4deg) translateY(-6px)}to{transform:perspective(900px) rotateY(7deg) rotateX(-3deg) translateY(8px)}}
+.nb-shine{position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none}
+.nb-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%);background-size:260% 100%;animation:nbShine 3.8s ease-in-out 1.4s infinite}
+@keyframes nbShine{from{background-position:160% 0}to{background-position:-60% 0}}
 .nb-glass::before,.nb-glass::after{content:"";position:absolute;width:26px;height:26px;border:2px solid rgba(255,255,255,.95)}
 .nb-glass::before{top:-7px;right:-7px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
 .nb-glass::after{bottom:-7px;left:-7px;border-right:0;border-top:0;border-radius:0 0 0 10px}
-@keyframes nbFloat{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
 .nb-ribbon{position:absolute;top:-8px;left:-10px;padding:4px 12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#3b2a10;background:linear-gradient(135deg,#f1d79b,#c99a45);border-radius:4px;box-shadow:0 4px 10px rgba(90,60,20,.3);transform:rotate(-6deg)}
 .nb-name{margin:0 0 8px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(20px,2.6vw,26px);letter-spacing:.02em;text-transform:uppercase;line-height:1.15}
 .nb-note{margin:0 0 14px;font-size:14px;line-height:1.5;color:#4a2c33}
 .nb-meta{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(90,40,50,.25);padding-top:10px}
 .nb-meta b{font-size:20px;font-variant-numeric:tabular-nums}
-.nb-pulse{transform-box:fill-box;transform-origin:center;animation:nbPulse 1.8s ease-out infinite}
+.nb-pulse{transform-box:fill-box;transform-origin:center;opacity:0;animation:nbPulse 1.8s ease-out 2s infinite}
 @keyframes nbPulse{from{transform:scale(1);opacity:.8}to{transform:scale(3.2);opacity:0}}
 @media (max-width:820px){.nb-wrap{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.nb-slide,.nb-glass,.nb-pulse{animation:none}}
+@media (prefers-reduced-motion:reduce){.nb-cardwrap,.nb-plate,.nb-dessert,.nb-glass,.nb-shine::after,.nb-pulse{animation:none}.nb-slide{transition:none}.nb-line{animation:none;stroke-dashoffset:0}.nb-dot{animation:none;opacity:1}}
 </style>
 
 
@@ -218,39 +231,54 @@ html{scroll-padding-top:90px}
   var cur = 0, touched = 0, cart = {};
   var tabs = document.getElementById('nbTabs'), stage = document.getElementById('nbStage'), addBtn = document.getElementById('nbAdd');
 
-  function render() {
+  var busy = false;
+  function renderTabs() {
     var d = desserts[cur];
     tabs.innerHTML = desserts.map(function (x, i) {
       return '<button type="button" class="nb-tab' + (i === cur ? ' on' : '') + '" data-i="' + i + '"' + (i === cur ? ' aria-current="true"' : '') + '><span>' + x.name + '</span><span>' + x.price + '</span></button>';
     }).join('');
-    stage.innerHTML =
-      '<div class="nb-slide"><div class="nb-glass"><span class="nb-ribbon">Premium</span>' +
-      '<h3 class="nb-name">' + d.name + '</h3><p class="nb-note">' + d.note + '</p>' +
-      '<div class="nb-meta"><span>' + d.weight + '</span><b>' + d.price + '</b></div></div>' +
-      '<svg viewBox="0 -60 320 300" role="img" aria-label="' + d.name + ' on a white plate" style="display:block;width:100%;height:auto;overflow:visible">' +
-      '<ellipse cx="160" cy="224" rx="152" ry="22" fill="#5a2832" opacity=".28"/><ellipse cx="160" cy="208" rx="152" ry="27" fill="#fff"/>' +
-      '<ellipse cx="160" cy="206" rx="116" ry="18" fill="#f6efee"/><ellipse cx="160" cy="205" rx="104" ry="14" fill="#fff"/>' +
-      d.art +
-      '<path d="M19 -60L' + d.dotX + ' ' + d.dotY + '" stroke="#fff" stroke-width="1.6" fill="none"/>' +
-      '<circle class="nb-pulse" cx="' + d.dotX + '" cy="' + d.dotY + '" r="5" fill="#fff"/>' +
-      '<circle cx="' + d.dotX + '" cy="' + d.dotY + '" r="5" fill="#fff" stroke="#b9727c" stroke-width="1.5"/><circle cx="19" cy="-60" r="3.5" fill="#fff"/></svg></div>';
     var q = cart[d.id] || 0;
     addBtn.textContent = q ? 'In cart: ' + q + '. Add another' : 'Add to cart';
   }
-  function go(i) { touched = Date.now(); cur = (i + desserts.length) % desserts.length; render(); }
+  function renderStage() {
+    var d = desserts[cur];
+    stage.innerHTML =
+      '<div class="nb-slide"><div class="nb-cardwrap"><div class="nb-glass"><span class="nb-shine"></span><span class="nb-ribbon">Premium</span>' +
+      '<h3 class="nb-name">' + d.name + '</h3><p class="nb-note">' + d.note + '</p>' +
+      '<div class="nb-meta"><span>' + d.weight + '</span><b>' + d.price + '</b></div></div></div>' +
+      '<svg viewBox="0 -60 320 300" role="img" aria-label="' + d.name + ' on a white plate" style="display:block;width:100%;height:auto;overflow:visible">' +
+      '<g class="nb-plate"><ellipse cx="160" cy="224" rx="152" ry="22" fill="#5a2832" opacity=".28"/><ellipse cx="160" cy="208" rx="152" ry="27" fill="#fff"/>' +
+      '<ellipse cx="160" cy="206" rx="116" ry="18" fill="#f6efee"/><ellipse cx="160" cy="205" rx="104" ry="14" fill="#fff"/>' +
+      '<g class="nb-dessert">' + d.art + '</g></g>' +
+      '<path class="nb-line" pathLength="1" d="M19 -60L' + d.dotX + ' ' + d.dotY + '" stroke="#fff" stroke-width="1.6" fill="none"/>' +
+      '<circle class="nb-pulse" cx="' + d.dotX + '" cy="' + d.dotY + '" r="5" fill="#fff"/>' +
+      '<circle class="nb-dot" cx="' + d.dotX + '" cy="' + d.dotY + '" r="5" fill="#fff" stroke="#b9727c" stroke-width="1.5"/><circle class="nb-dot" cx="19" cy="-60" r="3.5" fill="#fff"/></svg></div>';
+  }
+  function go(i, auto) {
+    if (busy) return;
+    if (!auto) touched = Date.now();
+    var n = (i + desserts.length) % desserts.length;
+    if (n === cur) return;
+    busy = true;
+    cur = n;
+    renderTabs();
+    var old = stage.firstElementChild;
+    if (old) old.classList.add('nb-out');
+    setTimeout(function () { renderStage(); busy = false; }, old ? 450 : 0);
+  }
 
   tabs.addEventListener('click', function (e) { var b = e.target.closest('.nb-tab'); if (b) go(+b.getAttribute('data-i')); });
   document.getElementById('nbPrev').addEventListener('click', function () { go(cur - 1); });
   document.getElementById('nbNext').addEventListener('click', function () { go(cur + 1); });
   addBtn.addEventListener('click', function () {
-    var d = desserts[cur]; cart[d.id] = (cart[d.id] || 0) + 1; render();
+    var d = desserts[cur]; cart[d.id] = (cart[d.id] || 0) + 1; renderTabs();
     /* Hook into your own cart: listen for this event on the page. */
     document.dispatchEvent(new CustomEvent('nbake:add', { detail: { id: d.id, name: d.name, price: d.price } }));
   });
 
-  render();
+  renderTabs(); renderStage();
   if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    setInterval(function () { if (Date.now() - touched > 9000) { cur = (cur + 1) % desserts.length; render(); } }, 5000);
+    setInterval(function () { if (Date.now() - touched > 9000) go(cur + 1, true); }, 6500);
   }
 })();
 </script>
