@@ -1,0 +1,116 @@
+name: Import local occasion cake galleries
+on:
+  push:
+    paths:
+      - '.github/workflows/import-occasion-cakes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: occasion-cake-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow requests beautifulsoup4
+      - name: Import verified individual cake photos
+        run: |
+          python - <<'PY'
+          import concurrent.futures, hashlib, io, json, pathlib, re
+          import requests
+          from bs4 import BeautifulSoup
+          from PIL import Image, ImageOps
+          p=pathlib.Path('collection.html')
+          s=p.read_text(encoding='utf-8')
+          start=s.index('const data=')+len('const data=')
+          end=s.index(';const key=',start)
+          data=json.loads(s[start:end])
+          manifest=json.loads(pathlib.Path('scripts/occasion-source-images.json').read_text())
+          domain=re.compile(r'^https://lh[0-9]+(?:-us)?\.googleusercontent\.com/sitesv-images-rt/')
+          failures=[]
+          for slug, source in manifest.items():
+              entries=source['items']
+              if not entries:
+                  print(slug, 'No original product photographs in source; preserving existing local design')
+                  continue
+              headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36','Referer':source['source']}
+              try:
+                  page=requests.get(source['source'],headers=headers,timeout=20)
+                  page.raise_for_status()
+                  soup=BeautifulSoup(page.text,'html.parser')
+                  urls=list(dict.fromkeys(img.get('src','') for img in soup.select('img.CENy8b') if domain.match(img.get('src',''))))
+              except Exception as exc:
+                  print(slug,'Source refresh unavailable:',str(exc)[:150])
+                  urls=[]
+              fresh=urls if len(urls)==len(entries) else []
+              def fetch(pair):
+                  i,item=pair
+                  candidates=([fresh[i]] if fresh else [])+[item['url']]
+                  for original in dict.fromkeys(candidates):
+                      if not domain.match(original): continue
+                      base=re.sub(r'=w\d+$','',original)
+                      for url in dict.fromkeys([base+'=w1280',base+'=w800',original]):
+                          try:
+                              response=requests.get(url,headers=headers,timeout=12)
+                              response.raise_for_status()
+                              im=ImageOps.exif_transpose(Image.open(io.BytesIO(response.content))).convert('RGBA')
+                              if min(im.size)<180: raise ValueError('Not a product photograph: too small')
+                              im.thumbnail((900,900))
+                              bg=Image.new('RGBA',im.size,'white')
+                              bg.alpha_composite(im)
+                              out=io.BytesIO()
+                              bg.convert('RGB').save(out,'WEBP',quality=90)
+                              return i,out.getvalue()
+                          except Exception as exc:
+                              error=str(exc)
+                  print(slug,i+1,'Unavailable:',error[:150])
+                  return i,None
+              with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                  results=list(pool.map(fetch,enumerate(entries)))
+              if any(blob is None for _,blob in results):
+                  failures.append(slug)
+                  print(slug, 'Incomplete source downloads; preserving current catalogue')
+                  continue
+              if len({hashlib.sha256(blob).hexdigest() for _,blob in results})!=len(results):
+                  failures.append(slug)
+                  print(slug,'Duplicate source photographs; preserving current catalogue')
+                  continue
+              target=pathlib.Path('assets/collections')/slug
+              target.mkdir(parents=True,exist_ok=True)
+              paths=[]
+              names=[]
+              for i,blob in results:
+                  path=target/f'design-{i+1:02}.webp'
+                  path.write_bytes(blob)
+                  paths.append(str(path))
+                  names.append(entries[i]['name'])
+              v=data[slug]
+              for old,name in zip(v['images'],v.get('names',[])):
+                  if old.startswith('assets/') and pathlib.Path(old).is_file() and old not in paths:
+                      paths.append(old)
+                      names.append(name if name not in names else 'Signature '+v['name'].rstrip('s'))
+              v['images']=paths
+              v['names']=names
+              v.pop('credits',None)
+              print(slug,'Imported',len(results),'individual local photographs')
+          p.write_text(s[:start]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+s[end:],encoding='utf-8')
+          pathlib.Path('/tmp/occasion-import-failures').write_text('\n'.join(failures))
+          PY
+      - name: Commit verified local galleries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collection.html assets/collections/
+          if ! git diff --cached --quiet; then
+            git commit -m "Store verified occasion cake photographs locally"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          if test -s /tmp/occasion-import-failures; then
+            echo "Source downloads incomplete for:"
+            cat /tmp/occasion-import-failures
+            exit 1
+          fi
