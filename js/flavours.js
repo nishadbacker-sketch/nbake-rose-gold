@@ -12,7 +12,7 @@
     tabs.innerHTML = desserts.map(function (x, i) {
       return '<button type="button" class="nb-tab' + (i === cur ? ' on' : '') + '" data-i="' + i + '"' + (i === cur ? ' aria-current="true"' : '') + '><span>' + x.name + '</span></button>';
     }).join('');
-    addBtn.textContent = 'Enquire on WhatsApp';
+    if (addBtn) addBtn.textContent = 'Enquire on WhatsApp';
   }
   // White Forest is the reference for every visible cake width.
   var boundsCache = {};
@@ -79,9 +79,9 @@
   }
 
   tabs.addEventListener('click', function (e) { var b = e.target.closest('.nb-tab'); if (b) go(+b.getAttribute('data-i')); });
-  document.getElementById('nbPrev').addEventListener('click', function () { go(cur - 1); });
-  document.getElementById('nbNext').addEventListener('click', function () { go(cur + 1); });
-  addBtn.addEventListener('click', function () { window.open('https://wa.me/917736342282?text='+encodeURIComponent('Hello N BAKE, I would like to enquire about '+desserts[cur].name), '_blank', 'noopener'); });
+  if (document.getElementById('nbPrev')) document.getElementById('nbPrev').addEventListener('click', function () { go(cur - 1); });
+  if (document.getElementById('nbNext')) document.getElementById('nbNext').addEventListener('click', function () { go(cur + 1); });
+  if (addBtn) addBtn.addEventListener('click', function () { window.open('https://wa.me/917736342282?text='+encodeURIComponent('Hello N BAKE, I would like to enquire about '+desserts[cur].name), '_blank', 'noopener'); });
 
   renderTabs();
   var section = document.getElementById('signature'), visible = false, started = false, ticker = null;
