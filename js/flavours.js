@@ -14,33 +14,42 @@
     }).join('');
     addBtn.textContent = 'Enquire on WhatsApp';
   }
-  // Normalize the visible alpha bounds, not the transparent image canvas.
-  var normalized = {};
+  // White Forest is the reference for every visible cake width.
+  var boundsCache = {};
+  function getBounds(url) {
+    if (boundsCache[url]) return boundsCache[url];
+    return boundsCache[url] = new Promise(function(resolve) {
+      var img = new Image();
+      img.onload = function() {
+        var iw=img.naturalWidth, ih=img.naturalHeight;
+        var bounds={x:0,y:0,w:iw,h:ih,iw:iw,ih:ih};
+        try {
+          var c=document.createElement('canvas'); c.width=iw;c.height=ih;
+          var ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+          var p=ctx.getImageData(0,0,iw,ih).data,l=iw,t=ih,r=-1,b=-1;
+          for(var y=0;y<ih;y++) for(var x=0;x<iw;x++) if(p[(y*iw+x)*4+3]>32){
+            l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+          }
+          if(r>=l && b>=t) bounds={x:l,y:t,w:r-l+1,h:b-t+1,iw:iw,ih:ih};
+        } catch(e) {}
+        resolve(bounds);
+      };
+      img.onerror=function(){resolve(null);};img.src=url;
+    });
+  }
+  var reference=getBounds('assets/cakes/white-forest.webp');
   function normalizeCake(svgImage) {
-    if (!svgImage) return;
-    var url = svgImage.getAttribute('href');
-    function apply(b) {
-      var scale = Math.min(210 / b.w, 195 / b.h);
-      svgImage.setAttribute('width', b.iw * scale);
-      svgImage.setAttribute('height', b.ih * scale);
-      svgImage.setAttribute('x', 160 - (b.x + b.w / 2) * scale);
-      svgImage.setAttribute('y', 205 - (b.y + b.h) * scale);
-    }
-    if (normalized[url]) { apply(normalized[url]); return; }
-    var img = new Image();
-    img.onload = function () {
-      try {
-        var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
-        var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
-        var p = ctx.getImageData(0,0,c.width,c.height).data;
-        var l=c.width,t=c.height,r=-1,b=-1;
-        for(var y=0;y<c.height;y++) for(var x=0;x<c.width;x++) {
-          if(p[(y*c.width+x)*4+3]>32){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
-        }
-        if(r>=l && b>=t) { normalized[url]={x:l,y:t,w:r-l+1,h:b-t+1,iw:c.width,ih:c.height}; apply(normalized[url]); }
-      } catch(e) { /* retain original image if pixel access fails */ }
-    };
-    img.src=url;
+    if(!svgImage)return;
+    var url=svgImage.getAttribute('href');
+    Promise.all([reference,getBounds(url)]).then(function(results){
+      var ref=results[0],b=results[1];if(!ref||!b)return;
+      var targetWidth=ref.w*Math.min(210/ref.w,195/ref.h);
+      var scale=targetWidth/b.w;
+      svgImage.setAttribute('width',b.iw*scale);
+      svgImage.setAttribute('height',b.ih*scale);
+      svgImage.setAttribute('x',160-(b.x+b.w/2)*scale);
+      svgImage.setAttribute('y',205-(b.y+b.h)*scale);
+    });
   }
   function renderStage() {
     var d = desserts[cur];
