@@ -1,0 +1,63 @@
+
+(function () {
+  /* EDIT YOUR MENU HERE. dotX/dotY is where the line lands on the dessert. */
+  var desserts = [{"id": "cake-1", "name": "Fresh Fruit Cake", "note": "Golden sponge, creamy layers and colourful fruit.", "art": "<image href=\"assets/cakes/fresh-fruit.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-2", "name": "Honey Cake", "note": "Delicate golden layers with a honeycomb finish.", "art": "<image href=\"assets/cakes/honey.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-3", "name": "White Forest Cake", "note": "White sponge, cream, cherries and white chocolate curls.", "art": "<image href=\"assets/cakes/white-forest.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-4", "name": "Pineapple Cake", "note": "Golden sponge with pineapple-style fruit topping.", "art": "<image href=\"assets/cakes/pineapple.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-5", "name": "White Chocolate Cake", "note": "Pale sponge with creamy white chocolate-style topping.", "art": "<image href=\"assets/cakes/white-chocolate.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-6", "name": "Caramel Cake", "note": "Golden layers with glossy caramel and curls.", "art": "<image href=\"assets/cakes/caramel.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-7", "name": "Rainbow Cake", "note": "Colourful sponge layers with cream and strawberry decoration.", "art": "<image href=\"assets/cakes/rainbow.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-8", "name": "Strawberry Cake", "note": "Pink sponge, creamy layers and strawberry topping.", "art": "<image href=\"assets/cakes/strawberry.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-9", "name": "Pistachio Cake", "note": "Green sponge with cream and crushed pistachio topping.", "art": "<image href=\"assets/cakes/pistachio.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-10", "name": "Oreo Cookies & Cream", "note": "Dark sponge, cookie crumbs and creamy layers.", "art": "<image href=\"assets/cakes/oreo.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-11", "name": "Lotus Biscoff Cake", "note": "Golden sponge with Lotus biscuit crumbs and creamy layers.", "art": "<image href=\"assets/cakes/lotus.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-12", "name": "Mango Cake", "note": "Golden sponge with mango-style fruit topping.", "art": "<image href=\"assets/cakes/mango.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-13", "name": "Tender Coconut Cake", "note": "Light sponge with cream and coconut shavings.", "art": "<image href=\"assets/cakes/tender-coconut.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-14", "name": "Blueberry Cake", "note": "Purple sponge with cream and blueberry topping.", "art": "<image href=\"assets/cakes/blueberry.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-15", "name": "Butterscotch Cake", "note": "Golden sponge with crunchy caramel-style topping.", "art": "<image href=\"assets/cakes/butterscotch.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-16", "name": "Red Velvet Cake", "note": "Deep red sponge with contrasting creamy layers.", "art": "<image href=\"assets/cakes/red-velvet.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}, {"id": "cake-17", "name": "Chocolate Truffle Cake", "note": "Dark chocolate sponge with glossy chocolate layers and curls.", "art": "<image href=\"assets/cakes/chocolate.webp\" x=\"55\" y=\"5\" width=\"210\" height=\"200\" preserveAspectRatio=\"xMidYMax meet\"/>", "dotX": 160, "dotY": 65}];
+
+  var cur = 0, touched = 0, cart = {};
+  var tabs = document.getElementById('nbTabs'), stage = document.getElementById('nbStage'), addBtn = document.getElementById('nbAdd');
+
+  var busy = false;
+  function renderTabs() {
+    var d = desserts[cur];
+    tabs.innerHTML = desserts.map(function (x, i) {
+      return '<button type="button" class="nb-tab' + (i === cur ? ' on' : '') + '" data-i="' + i + '"' + (i === cur ? ' aria-current="true"' : '') + '><span>' + x.name + '</span></button>';
+    }).join('');
+    addBtn.textContent = 'Enquire on WhatsApp';
+  }
+  function renderStage() {
+    var d = desserts[cur];
+    stage.innerHTML =
+      '<div class="nb-slide"><div class="nb-cardwrap"><div class="nb-glass"><span class="nb-shine"></span><span class="nb-ribbon">Premium</span>' +
+      '<h3 class="nb-name">' + d.name + '</h3><p class="nb-note">' + d.note + '</p>' +
+      '</div></div>' +
+      '<svg viewBox="0 -60 320 300" role="img" aria-label="' + d.name + '" style="display:block;width:100%;height:auto;overflow:visible">' +
+      '<g class="nb-plate">' +
+      '<g class="nb-dessert">' + d.art + '</g></g>' +
+      '<path class="nb-line" pathLength="1" d="M19 -60L' + d.dotX + ' ' + d.dotY + '" stroke="#fff" stroke-width="1.6" fill="none"/>' +
+      '<circle class="nb-pulse" cx="' + d.dotX + '" cy="' + d.dotY + '" r="5" fill="#fff"/>' +
+      '<circle class="nb-dot" cx="' + d.dotX + '" cy="' + d.dotY + '" r="5" fill="#fff" stroke="#b9727c" stroke-width="1.5"/><circle class="nb-dot" cx="19" cy="-60" r="3.5" fill="#fff"/></svg></div>';
+  }
+  function go(i, auto) {
+    if (busy) return;
+    if (!auto) touched = Date.now();
+    var n = (i + desserts.length) % desserts.length;
+    if (n === cur) return;
+    busy = true;
+    cur = n;
+    renderTabs();
+    var old = stage.firstElementChild;
+    setTimeout(function(){if(old)old.classList.add('nb-out');setTimeout(function(){renderStage();busy=false;},old?1200:0);},old?500:0);
+  }
+
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('.nb-tab'); if (b) go(+b.getAttribute('data-i')); });
+  document.getElementById('nbPrev').addEventListener('click', function () { go(cur - 1); });
+  document.getElementById('nbNext').addEventListener('click', function () { go(cur + 1); });
+  addBtn.addEventListener('click', function () { window.open('https://wa.me/917736342282?text='+encodeURIComponent('Hello N BAKE, I would like to enquire about '+desserts[cur].name), '_blank', 'noopener'); });
+
+  renderTabs();
+  var section = document.getElementById('signature'), visible = false, started = false, ticker = null;
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function activate(on) {
+    visible = on;
+    section.classList.toggle('nb-paused', !on);
+    clearInterval(ticker); ticker = null;
+    if (on) {
+      if (!started) { renderStage(); started = true; }
+      if (!reduced) ticker = setInterval(function () { if (visible && !document.hidden && Date.now() - touched > 9000) go(cur + 1, true); }, 6500);
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries) { activate(entries[0].isIntersecting && entries[0].intersectionRatio >= .25); }, {threshold:[0,.25]}).observe(section);
+  } else { activate(true); }
+  document.addEventListener('visibilitychange', function(){ section.classList.toggle('nb-paused', document.hidden || !visible); });
+})();
