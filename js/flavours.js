@@ -6,12 +6,15 @@
   var cur = 0, touched = 0, cart = {};
   var tabs = document.getElementById('nbTabs'), stage = document.getElementById('nbStage'), addBtn = document.getElementById('nbAdd');
 
-  var busy = false;
+  var busy = false, pending = null;
   function renderTabs() {
     var d = desserts[cur];
     tabs.innerHTML = desserts.map(function (x, i) {
       return '<button type="button" class="nb-tab' + (i === cur ? ' on' : '') + '" data-i="' + i + '"' + (i === cur ? ' aria-current="true"' : '') + '><span>' + x.name + '</span></button>';
     }).join('');
+    var counter=document.getElementById('nbCounter'), picker=document.getElementById('nbPicker');
+    if(counter) counter.textContent=String(cur+1).padStart(2,'0')+' / '+desserts.length;
+    if(picker){if(!picker.options.length) desserts.forEach(function(d,i){picker.add(new Option(d.name,i));});picker.value=String(cur);}
     if (addBtn) addBtn.textContent = 'Enquire on WhatsApp';
   }
   // White Forest is the reference for every visible cake width.
@@ -67,15 +70,15 @@
     normalizeCake(stage.querySelector('.nb-dessert image'));
   }
   function go(i, auto) {
-    if (busy) return;
     if (!auto) touched = Date.now();
+    if (busy) { if(!auto) pending=i; return; }
     var n = (i + desserts.length) % desserts.length;
     if (n === cur) return;
     busy = true;
     cur = n;
     renderTabs();
     var old = stage.firstElementChild;
-    setTimeout(function(){if(old){old.style.setProperty('animation','none','important');old.style.transition='opacity 1200ms ease';old.style.opacity='0';}setTimeout(function(){renderStage();busy=false;},old?1200:0);},0);
+    setTimeout(function(){if(old){old.style.setProperty('animation','none','important');old.style.transition='opacity 1200ms ease';old.style.opacity='0';}setTimeout(function(){renderStage();busy=false;if(pending!==null){var next=pending;pending=null;go(next,false);}},old?1200:0);},0);
   }
 
   tabs.addEventListener('click', function (e) { var b = e.target.closest('.nb-tab'); if (b) go(+b.getAttribute('data-i')); });
@@ -83,6 +86,11 @@
   if (document.getElementById('nbNext')) document.getElementById('nbNext').addEventListener('click', function () { go(cur + 1); });
   if (addBtn) addBtn.addEventListener('click', function () { window.open('https://wa.me/917736342282?text='+encodeURIComponent('Hello N BAKE, I would like to enquire about '+desserts[cur].name), '_blank', 'noopener'); });
 
+  var picker=document.getElementById('nbPicker');
+  if(picker) picker.addEventListener('change',function(){go(Number(this.value),false);});
+  var startX=0,startY=0;
+  stage.addEventListener('touchstart',function(e){startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;},{passive:true});
+  stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1),false);},{passive:true});
   renderTabs();
   var section = document.getElementById('signature'), visible = false, started = false, ticker = null;
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,7 +100,7 @@
     clearInterval(ticker); ticker = null;
     if (on) {
       if (!started) { renderStage(); started = true; }
-      if (!reduced) ticker = setInterval(function () { if (visible && !document.hidden && Date.now() - touched > 9000) go(cur + 1, true); }, 4200);
+      if (!reduced) ticker = setInterval(function () { if (visible && !document.hidden && Date.now() - touched > 15000) go(cur + 1, true); }, 4200);
     }
   }
   if ('IntersectionObserver' in window) {
