@@ -84,4 +84,32 @@ function cards(id,list,o){
 
 cards("g-cakes",CAKES,{W:120,k:1.05,g:22,cx:"38%"});
 cards("g-treats",TREATS,{W:120,k:1.05,g:22,cx:"38%"});
+// Occasion photographs replace the illustrated exploded state only.
 cards("g-cats",CATS,{W:78,k:.7,g:20,cx:"50%",lab:0});
+const occasionSlugs=["for-her","for-him","boys","girls","birthday","baby-shower","wedding","engagement","anniversary","special-events"];
+document.querySelectorAll("#g-cats .card").forEach((card,i)=>{
+  const stage=card.querySelector(".stage");
+  const img=new Image();
+  img.alt=CATS[i].n+" — illustrative cake layers";
+  img.decoding="async";
+  img.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;z-index:20;transition:opacity .6s ease;";
+  stage.style.position="relative";
+  stage.style.height="auto";
+  stage.style.aspectRatio="3 / 4";
+  stage.style.borderRadius="8px";
+  stage.append(img);
+  let active=false,ready=false;
+  const rig=stage.querySelector(".rig");
+  const sync=()=>{img.style.opacity=active&&ready?"1":"0";if(rig)rig.style.visibility=active&&ready?"hidden":"visible";};
+  const set=v=>{active=v;sync();};
+  img.onload=()=>{ready=true;sync();};
+  img.onerror=()=>{ready=false;sync();};
+  img.src="assets/NBAKE-occasion-exploded-PNGs/"+occasionSlugs[i]+"-exploded.png";
+  card.addEventListener("pointerenter",()=>set(true));
+  card.addEventListener("pointerleave",()=>set(false));
+  card.addEventListener("focus",()=>set(true));
+  card.addEventListener("blur",()=>set(false));
+  if(matchMedia("(hover: none) and (pointer: coarse)").matches&&"IntersectionObserver" in window){
+    new IntersectionObserver(entries=>entries.forEach(e=>{if(e.intersectionRatio>=.55)set(true);else if(e.intersectionRatio<.2)set(false);}),{threshold:[0,.2,.55]}).observe(stage);
+  }
+});
