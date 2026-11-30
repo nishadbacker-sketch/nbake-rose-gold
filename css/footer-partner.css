@@ -1,0 +1,10 @@
+/* Same marketing-partner placement and original 86px logo as BENU'S NATURALS. */
+.nbake-partner-footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;padding:24px 5vw;text-align:center}
+.nbake-footer-left{justify-self:start;text-align:left}
+.nbake-footer-right{justify-self:end;text-align:right}
+.nbake-footer-partner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;justify-self:center}
+.nbake-footer-partner>span{font-size:9px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase}
+.nbake-footer-partner>a{display:inline-flex;align-items:center;justify-content:center;line-height:0;border-radius:4px}
+.nbake-footer-partner img{display:block;width:86px;height:auto;object-fit:contain}
+.nbake-partner-footer .footer-social{margin:0}
+@media(max-width:700px){.nbake-partner-footer{grid-template-columns:1fr;gap:14px}.nbake-footer-left,.nbake-footer-right{justify-self:center;text-align:center}}
