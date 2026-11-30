@@ -78,7 +78,19 @@ function cards(id,list,o){
   list.forEach(d=>{
     const a=document.createElement("a");a.className="card";const isTreat=id==="g-treats";a.href=isTreat?"https://wa.me/917736342282?text="+encodeURIComponent("Hello N BAKE, I would like to enquire about "+d.n+"."):URL_;a.setAttribute("aria-label",isTreat?"Enquire about "+d.n:d.n);if(isTreat){a.target="_blank";a.rel="noopener noreferrer"}
     a.innerHTML=`<div class="stage"></div><div class="meta"><h3>${d.n}</h3>${d.s?`<span>${d.s}</span>`:""}${isTreat?`<span class="treat-enquire">Enquire on WhatsApp</span>`:""}</div>`;
-    host.append(a);build(a.querySelector(".stage"),d,Object.assign({trg:a},o));
+    host.append(a);
+    if(isTreat&&d.n==="Brownies & Blondies"){
+      const stage=a.querySelector(".stage");
+      stage.style.cssText="position:relative;overflow:hidden;aspect-ratio:3/4;height:auto;border-radius:8px";
+      const original=new Image();original.alt="Stacked chocolate brownies and golden blondies";original.src="assets/treats/brownies-blondies.png";original.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s";stage.append(original);
+      const exploded="assets/treats/brownies-blondies-exploded.png";
+      const probe=new Image(),slices=[];let ready=false,active=false;
+      const sync=()=>{const open=ready&&active;original.style.opacity=open?"0":"1";slices.forEach((el,j)=>{el.style.opacity=open?"1":"0";el.style.transform=open?"translateY(0)":"translateY("+((3.5-j)*7)+"%)";});};
+      probe.onload=()=>{for(let j=0;j<8;j++){const el=document.createElement("div");el.setAttribute("aria-hidden","true");el.style.cssText="position:absolute;inset:0;background-image:url('"+exploded+"');background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none;opacity:0;clip-path:inset("+(j*12.5)+"% 0 "+(100-(j+1)*12.5)+"% 0);transition:"+(reduce?"none":"transform .85s cubic-bezier(.2,.7,.2,1),opacity .4s ease")+";";stage.append(el);slices.push(el);}ready=true;sync();};probe.src=exploded;
+      const set=v=>{active=v;sync();};
+      a.addEventListener("pointerenter",()=>set(true));a.addEventListener("pointerleave",()=>set(false));a.addEventListener("focus",()=>set(true));a.addEventListener("blur",()=>set(false));
+      if(matchMedia("(hover: none) and (pointer: coarse)").matches&&"IntersectionObserver" in window){new IntersectionObserver(entries=>entries.forEach(e=>{if(e.intersectionRatio>=.8)set(true);else if(e.intersectionRatio<.4)set(false);}),{threshold:[0,.4,.8]}).observe(stage);}
+    }else build(a.querySelector(".stage"),d,Object.assign({trg:a},o));
   });
 }
 
