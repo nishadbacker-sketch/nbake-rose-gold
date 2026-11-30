@@ -92,7 +92,7 @@
     clearInterval(ticker); ticker = null;
     if (on) {
       if (!started) { renderStage(); started = true; }
-      if (!reduced) ticker = setInterval(function () { if (visible && !document.hidden && Date.now() - touched > 9000) go(cur + 1, true); }, 1200);
+      if (!reduced) ticker = setInterval(function () { if (visible && !document.hidden && Date.now() - touched > 9000) go(cur + 1, true); }, 2200);
     }
   }
   if ('IntersectionObserver' in window) {
