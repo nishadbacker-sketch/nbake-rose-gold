@@ -198,7 +198,7 @@ function build(el,d,o){
   const mobile=matchMedia("(hover: none) and (pointer: coarse)");
   if(mobile.matches && "IntersectionObserver" in window){
     let timer=null;
-    new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.intersectionRatio>=.55){if(!timer)timer=setTimeout(()=>{timer=null;open();},1000);}else{clearTimeout(timer);timer=null;if(entry.intersectionRatio<.2)close();}});},{threshold:[0,.2,.55]}).observe(el);
+    new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.intersectionRatio>=.55){if(!timer)timer=setTimeout(()=>{timer=null;open();},500);}else{clearTimeout(timer);timer=null;if(entry.intersectionRatio<.2)close();}});},{threshold:[0,.2,.55]}).observe(el);
   }else{
     trg.addEventListener("pointerenter",open);trg.addEventListener("pointerleave",close);
   }
@@ -218,5 +218,5 @@ cards("g-cakes",CAKES,{W:120,k:1.05,g:22,cx:"38%"});
 cards("g-treats",TREATS,{W:120,k:1.05,g:22,cx:"38%"});
 cards("g-cats",CATS,{W:78,k:.7,g:20,cx:"50%",lab:0});
 </script>
-<script>(()=>{const h=document.getElementById('hero');let pinned=false;const set=v=>{h.classList.toggle('is-open',v);h.setAttribute('aria-pressed',String(v));};h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')set(true)});h.addEventListener('pointerleave',()=>{if(!pinned)set(false)});h.addEventListener('click',()=>{pinned=!pinned;set(pinned)});h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pinned=!pinned;set(pinned)}else if(e.key==='Escape'){pinned=false;set(false)}});h.addEventListener('blur',()=>{if(!pinned)set(false)});if(matchMedia('(hover: none) and (pointer: coarse)').matches && 'IntersectionObserver' in window){let timer=null;new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.intersectionRatio>=.55){if(!timer)timer=setTimeout(()=>{timer=null;set(true)},1000)}else{clearTimeout(timer);timer=null;if(entry.intersectionRatio<.2){pinned=false;set(false)}}})},{threshold:[0,.2,.55]}).observe(h);}})();</script></body>
+<script>(()=>{const h=document.getElementById('hero');let pinned=false;const set=v=>{h.classList.toggle('is-open',v);h.setAttribute('aria-pressed',String(v));};h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')set(true)});h.addEventListener('pointerleave',()=>{if(!pinned)set(false)});h.addEventListener('click',()=>{pinned=!pinned;set(pinned)});h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pinned=!pinned;set(pinned)}else if(e.key==='Escape'){pinned=false;set(false)}});h.addEventListener('blur',()=>{if(!pinned)set(false)});if(matchMedia('(hover: none) and (pointer: coarse)').matches && 'IntersectionObserver' in window){let timer=null;new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.intersectionRatio>=.55){if(!timer)timer=setTimeout(()=>{timer=null;set(true)},500)}else{clearTimeout(timer);timer=null;if(entry.intersectionRatio<.2){pinned=false;set(false)}}})},{threshold:[0,.2,.55]}).observe(h);}})();</script></body>
 </html>
