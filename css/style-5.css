@@ -8,3 +8,15 @@
 @media(min-width:821px){#signature{scroll-snap-align:start}html{scroll-snap-type:y proximity}.hero{scroll-snap-align:start}}
 @media(max-width:820px){#signature{min-height:calc(100svh - 115px);padding:20px 0}#signature .nb-wrap{gap:12px}#signature .nb-stage{max-width:min(340px,100%,max(180px,calc(100svh - 430px)))}#signature .nb-title{font-size:clamp(28px,6vw,40px)}#signature .nb-intro{font-size:14px;line-height:1.4}#signature .nb-left .nb-intro{margin-top:0!important}#signature .nb-left [role=group]{margin-top:4px!important}#signature .nb-glass{padding:12px 14px 6px}#signature .nb-note{margin-bottom:4px}}
 @media(max-height:520px) and (min-width:821px){#signature .nb-stage{max-width:240px}#signature .nb-title{font-size:32px}#signature .nb-intro{font-size:14px}}
+
+/* Homepage navigation: no mandatory/proximity snap at section boundaries.
+   Snap was pulling #occasions back into the Flavours panel, leaving
+   its heading hidden beneath the fixed header (including deep links). */
+html{scroll-snap-type:none!important;scroll-padding-top:110px}
+.hero,#signature{scroll-snap-align:none!important}
+#signature,#occasions,#treats,#cakes{scroll-margin-top:110px}
+#occasions{position:relative;min-height:0}
+@media(max-width:820px){
+ html{scroll-padding-top:120px}
+ #signature,#occasions,#treats,#cakes{scroll-margin-top:120px}
+}
