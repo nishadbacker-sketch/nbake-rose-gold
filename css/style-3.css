@@ -49,6 +49,24 @@
 @media (max-width:820px){.nb-wrap{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.nb-cardwrap,.nb-plate,.nb-dessert,.nb-glass,.nb-shine::after,.nb-pulse{animation:none}.nb-slide{transition:none}.nb-line{animation:none;stroke-dashoffset:0}.nb-dot{animation:none;opacity:1}}
 
-/* One shared background spans Flavours and Occasions, with no gradient restart or color seam. */
-.nbake-rose-continuous{background:linear-gradient(135deg,#f3cfc2 0%,#dea195 42%,#b9727c 100%)}
-.nbake-rose-continuous > #signature.nb-rose,.nbake-rose-continuous > #occasions{background:transparent}
+/* One continuous rose-gold surface for Flavours + Occasions.
+   The old signature-only ::before wash stopped at the section edge,
+   creating the hard horizontal color break in the screenshot. */
+.nbake-rose-continuous{
+  position:relative;
+  isolation:isolate;
+  background:linear-gradient(135deg,#f3cfc2 0%,#dea195 42%,#b9727c 100%);
+}
+.nbake-rose-continuous::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(50% 60% at 72% 40%,rgba(255,244,238,.55),rgba(255,244,238,0) 70%),
+    radial-gradient(40% 50% at 10% 100%,rgba(120,50,70,.22),rgba(120,50,70,0) 70%);
+}
+.nbake-rose-continuous > #signature.nb-rose,
+.nbake-rose-continuous > #occasions{background:transparent}
+.nbake-rose-continuous > #signature.nb-rose::before{display:none}
