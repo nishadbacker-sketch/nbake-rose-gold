@@ -43,12 +43,13 @@
     var url=svgImage.getAttribute('href');
     Promise.all([reference,getBounds(url)]).then(function(results){
       var ref=results[0],b=results[1];if(!ref||!b)return;
-      var targetWidth=ref.w*Math.min(210/ref.w,195/ref.h);
-      var scale=targetWidth/b.w;
-      svgImage.setAttribute('width',b.iw*scale);
-      svgImage.setAttribute('height',b.ih*scale);
-      svgImage.setAttribute('x',160-(b.x+b.w/2)*scale);
-      svgImage.setAttribute('y',205-(b.y+b.h)*scale);
+      var refScale=Math.min(210/ref.w,195/ref.h);
+      var sx=ref.w*refScale/b.w, sy=ref.h*refScale/b.h;
+      svgImage.setAttribute('preserveAspectRatio','none');
+      svgImage.setAttribute('width',b.iw*sx);
+      svgImage.setAttribute('height',b.ih*sy);
+      svgImage.setAttribute('x',160-(b.x+b.w/2)*sx);
+      svgImage.setAttribute('y',205-(b.y+b.h)*sy);
     });
   }
   function renderStage() {
