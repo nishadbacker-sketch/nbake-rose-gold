@@ -14,6 +14,34 @@
     }).join('');
     addBtn.textContent = 'Enquire on WhatsApp';
   }
+  // Normalize the visible alpha bounds, not the transparent image canvas.
+  var normalized = {};
+  function normalizeCake(svgImage) {
+    if (!svgImage) return;
+    var url = svgImage.getAttribute('href');
+    function apply(b) {
+      var scale = Math.min(210 / b.w, 195 / b.h);
+      svgImage.setAttribute('width', b.iw * scale);
+      svgImage.setAttribute('height', b.ih * scale);
+      svgImage.setAttribute('x', 160 - (b.x + b.w / 2) * scale);
+      svgImage.setAttribute('y', 205 - (b.y + b.h) * scale);
+    }
+    if (normalized[url]) { apply(normalized[url]); return; }
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+        var p = ctx.getImageData(0,0,c.width,c.height).data;
+        var l=c.width,t=c.height,r=-1,b=-1;
+        for(var y=0;y<c.height;y++) for(var x=0;x<c.width;x++) {
+          if(p[(y*c.width+x)*4+3]>32){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+        }
+        if(r>=l && b>=t) { normalized[url]={x:l,y:t,w:r-l+1,h:b-t+1,iw:c.width,ih:c.height}; apply(normalized[url]); }
+      } catch(e) { /* retain original image if pixel access fails */ }
+    };
+    img.src=url;
+  }
   function renderStage() {
     var d = desserts[cur];
     stage.innerHTML =
@@ -26,6 +54,7 @@
       '<path class="nb-line" pathLength="1" d="M19 -60L' + d.dotX + ' ' + d.dotY + '" stroke="#fff" stroke-width="1.6" fill="none"/>' +
       '<circle class="nb-pulse" cx="' + d.dotX + '" cy="' + d.dotY + '" r="5" fill="#fff"/>' +
       '<circle class="nb-dot" cx="' + d.dotX + '" cy="' + d.dotY + '" r="5" fill="#fff" stroke="#b9727c" stroke-width="1.5"/><circle class="nb-dot" cx="19" cy="-60" r="3.5" fill="#fff"/></svg></div>';
+    normalizeCake(stage.querySelector('.nb-dessert image'));
   }
   function go(i, auto) {
     if (busy) return;
