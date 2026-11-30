@@ -84,32 +84,19 @@ function cards(id,list,o){
 
 cards("g-cakes",CAKES,{W:120,k:1.05,g:22,cx:"38%"});
 cards("g-treats",TREATS,{W:120,k:1.05,g:22,cx:"38%"});
-// Occasion photographs replace the illustrated exploded state only.
-cards("g-cats",CATS,{W:78,k:.7,g:20,cx:"50%",lab:0});
+// Original photographs with animated horizontal slices of exploded artwork.
 const occasionSlugs=["for-her","for-him","boys","girls","birthday","baby-shower","wedding","engagement","anniversary","special-events"];
-document.querySelectorAll("#g-cats .card").forEach((card,i)=>{
-  const stage=card.querySelector(".stage");
-  const img=new Image();
-  img.alt=CATS[i].n+" — illustrative cake layers";
-  img.decoding="async";
-  img.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;z-index:20;transition:opacity .6s ease;";
-  stage.style.position="relative";
-  stage.style.height="auto";
-  stage.style.aspectRatio="3 / 4";
-  stage.style.borderRadius="8px";
-  stage.append(img);
-  let active=false,ready=false;
-  const rig=stage.querySelector(".rig");
-  const sync=()=>{img.style.opacity=active&&ready?"1":"0";if(rig)rig.style.visibility=active&&ready?"hidden":"visible";};
-  const set=v=>{active=v;sync();};
-  img.onload=()=>{ready=true;sync();};
-  img.onerror=()=>{ready=false;sync();};
-  img.src="assets/NBAKE-occasion-exploded-PNGs/"+occasionSlugs[i]+"-exploded.png";
-  card.addEventListener("pointerenter",()=>set(true));
-  card.addEventListener("pointerleave",()=>set(false));
-  card.addEventListener("focus",()=>set(true));
-  card.addEventListener("blur",()=>set(false));
-  if(matchMedia("(hover: none) and (pointer: coarse)").matches&&"IntersectionObserver" in window){
-    new IntersectionObserver(entries=>entries.forEach(e=>{if(e.intersectionRatio>=.55)set(true);else if(e.intersectionRatio<.2)set(false);}),{threshold:[0,.2,.55]}).observe(stage);
-  }
+const host=document.getElementById("g-cats");
+occasionSlugs.forEach((slug,i)=>{
+ const card=document.createElement("a");card.className="card";card.href=URL_;card.setAttribute("aria-label",CATS[i].n);
+ card.innerHTML='<div class="stage"></div><div class="meta"><h3>'+CATS[i].n+'</h3></div>';host.append(card);
+ const stage=card.querySelector(".stage");stage.style.cssText="position:relative;height:auto;aspect-ratio:3/4;border-radius:8px;overflow:hidden;";
+ const original=new Image();original.alt=CATS[i].n;original.src="assets/Occasion-original/"+slug+".png";original.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s;";stage.append(original);
+ const exploded="assets/NBAKE-occasion-exploded-PNGs/"+slug+"-exploded.png";
+ const probe=new Image();const slices=[];let ready=false,active=false;
+ const sync=()=>{const open=ready&&active;original.style.opacity=open?"0":"1";slices.forEach((el,j)=>{el.style.opacity=open?"1":"0";el.style.transform=open?"translateY(0)":"translateY("+((3.5-j)*7)+"%)";});};
+ probe.onload=()=>{for(let j=0;j<8;j++){const el=document.createElement("div");el.setAttribute("aria-hidden","true");el.style.cssText="position:absolute;inset:0;background-image:url('"+exploded+"');background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none;opacity:0;clip-path:inset("+(j*12.5)+"% 0 "+(100-(j+1)*12.5)+"% 0);transition:"+(reduce?"none":"transform .85s cubic-bezier(.2,.7,.2,1),opacity .4s ease")+";";stage.append(el);slices.push(el);}ready=true;sync();};probe.src=exploded;
+ const set=v=>{active=v;sync();};
+ card.addEventListener("pointerenter",()=>set(true));card.addEventListener("pointerleave",()=>set(false));card.addEventListener("focus",()=>set(true));card.addEventListener("blur",()=>set(false));
+ if(matchMedia("(hover: none) and (pointer: coarse)").matches&&"IntersectionObserver" in window){new IntersectionObserver(entries=>entries.forEach(e=>{if(e.intersectionRatio>=.8)set(true);else if(e.intersectionRatio<.4)set(false);}),{threshold:[0,.4,.8]}).observe(stage);}
 });
