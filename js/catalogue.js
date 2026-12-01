@@ -7,7 +7,11 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Ignore swipes and scrolling, and never use viewport entry to open a product.
 function bindCakePreview(card,stage,set){
   const mobile=matchMedia("(hover: none) and (pointer: coarse)");
-  let opened=false;
+  let opened=false,touchPreview=false;
+  const reset=()=>{if(opened){opened=false;set(false)}};
+  // Leaving the viewport always reassembles a touch-opened product; re-entry does not open it.
+  const visible=()=>{const r=stage.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth};
+  if('IntersectionObserver' in window){new IntersectionObserver(entries=>{for(const entry of entries)if((mobile.matches||touchPreview)&&(!entry.isIntersecting||entry.intersectionRatio<=0))reset()},{threshold:0}).observe(stage)}else{window.addEventListener('scroll',()=>{if((mobile.matches||touchPreview)&&!visible())reset()},{passive:true});window.addEventListener('resize',()=>{if((mobile.matches||touchPreview)&&!visible())reset()},{passive:true})}
   card.addEventListener("pointerenter",e=>{if(!mobile.matches&&e.pointerType!=="touch")set(true)});
   card.addEventListener("pointerleave",e=>{if(!mobile.matches&&e.pointerType!=="touch")set(false)});
   card.addEventListener("focus",()=>{if(!mobile.matches)set(true)});
@@ -15,7 +19,7 @@ function bindCakePreview(card,stage,set){
   stage.addEventListener("click",e=>{
     if(!mobile.matches && e.pointerType!=="touch")return;
     e.preventDefault();e.stopPropagation();
-    opened=!opened;set(opened);
+    touchPreview=true;opened=!opened;set(opened);
   });
 }
 
