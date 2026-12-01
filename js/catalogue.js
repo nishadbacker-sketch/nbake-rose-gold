@@ -3,6 +3,23 @@ const URL_ = "https://www.nbake.in/";
 const mix=(a,b,p)=>`color-mix(in srgb,${a} ${p}%,${b})`;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Touch the artwork to preview layers; tap the title/enquiry to navigate.
+// Ignore swipes and scrolling, and never use viewport entry to open a product.
+function bindCakePreview(card,stage,set){
+  const mobile=matchMedia("(hover: none) and (pointer: coarse)");
+  let opened=false;
+  card.addEventListener("pointerenter",e=>{if(!mobile.matches&&e.pointerType!=="touch")set(true)});
+  card.addEventListener("pointerleave",e=>{if(!mobile.matches&&e.pointerType!=="touch")set(false)});
+  card.addEventListener("focus",()=>{if(!mobile.matches)set(true)});
+  card.addEventListener("blur",()=>{if(!mobile.matches)set(false)});
+  stage.addEventListener("click",e=>{
+    if(!mobile.matches && e.pointerType!=="touch")return;
+    e.preventDefault();e.stopPropagation();
+    opened=!opened;set(opened);
+  });
+}
+
+
 /* Cake data: layers bottom→top [label,colour,height,(ball)], bits [colour,shape,size] */
 const CAKES=[
  {n:"Chocolate Truffle",s:"Sponge, ganache, mousse, glaze",l:[["Chocolate sponge","#5A3326",38],["Chocolate ganache","#33190F",20],["Chocolate mousse","#7A4A38",28],["Chocolate glaze","#24100A",14]],b:[["#3B1D12","c",12],["#8A5A40","r",6],["#3B1D12","c",16],["#8A5A40","r",8],["#3B1D12","c",10],["#8A5A40","r",5]]},
@@ -63,15 +80,8 @@ function build(el,d,o){
   const qx=gsap.quickTo(rig,"rotationY",{duration:.6,ease:"power2.out"}),qy=gsap.quickTo(rig,"rotationX",{duration:.6,ease:"power2.out"});
   const trg=o.trg||el;
   const open=()=>{tl.play();},close=()=>{tl.reverse();if(!reduce){qx(0);qy(0);}};
-  const mobile=matchMedia("(hover: none) and (pointer: coarse)");
-  if(mobile.matches && "IntersectionObserver" in window){
-    let timer=null;
-    new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.intersectionRatio>=.55){if(!timer)timer=setTimeout(()=>{timer=null;open();},500);}else{clearTimeout(timer);timer=null;if(entry.intersectionRatio<.2)close();}});},{threshold:[0,.2,.55]}).observe(el);
-  }else{
-    trg.addEventListener("pointerenter",open);trg.addEventListener("pointerleave",close);
-  }
-  trg.addEventListener("focus",open);trg.addEventListener("blur",close);
-  trg.addEventListener("pointermove",ev=>{if(reduce)return;const r=el.getBoundingClientRect();qx(((ev.clientX-r.left)/r.width-.5)*36);qy(-((ev.clientY-r.top)/r.height-.5)*18);});
+  bindCakePreview(trg,el,v=>v?open():close());
+  trg.addEventListener("pointermove",ev=>{if(reduce||ev.pointerType==="touch"||matchMedia("(hover: none) and (pointer: coarse)").matches)return;const r=el.getBoundingClientRect();qx(((ev.clientX-r.left)/r.width-.5)*36);qy(-((ev.clientY-r.top)/r.height-.5)*18);});
 }
 function cards(id,list,o){
   const host=document.getElementById(id);
@@ -88,8 +98,7 @@ function cards(id,list,o){
       const sync=()=>{const open=ready&&active;original.style.opacity=open?"0":"1";slices.forEach((el,j)=>{el.style.opacity=open?"1":"0";el.style.transform=open?"translateY(0)":"translateY("+((3.5-j)*7)+"%)";});};
       probe.onload=()=>{for(let j=0;j<8;j++){const el=document.createElement("div");el.setAttribute("aria-hidden","true");el.style.cssText="position:absolute;inset:0;background-image:url('"+exploded+"');background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none;opacity:0;clip-path:inset("+(j*12.5)+"% 0 "+(100-(j+1)*12.5)+"% 0);transition:"+(reduce?"none":"transform .85s cubic-bezier(.2,.7,.2,1),opacity .4s ease")+";";stage.append(el);slices.push(el);}ready=true;sync();};probe.src=exploded;
       const set=v=>{active=v;sync();};
-      a.addEventListener("pointerenter",()=>set(true));a.addEventListener("pointerleave",()=>set(false));a.addEventListener("focus",()=>set(true));a.addEventListener("blur",()=>set(false));
-      if(matchMedia("(hover: none) and (pointer: coarse)").matches&&"IntersectionObserver" in window){new IntersectionObserver(entries=>entries.forEach(e=>{if(e.intersectionRatio>=.8)set(true);else if(e.intersectionRatio<.4)set(false);}),{threshold:[0,.4,.8]}).observe(stage);}
+      bindCakePreview(a,stage,set);
     }else build(a.querySelector(".stage"),d,Object.assign({trg:a},o));
   });
 }
@@ -114,6 +123,5 @@ occasionSlugs.forEach((slug,i)=>{
  const sync=()=>{const open=ready&&active;labels.forEach(el=>{el.style.opacity="0";el.style.transitionDelay="0s";});original.style.opacity=open?"0":"1";slices.forEach((el,j)=>{el.style.opacity=open?"1":"0";el.style.transform=open?"translateY(0)":"translateY("+((3.5-j)*7)+"%)";});};
  probe.onload=()=>{for(let j=0;j<8;j++){const el=document.createElement("div");el.setAttribute("aria-hidden","true");el.style.cssText="position:absolute;inset:0;background-image:url('"+exploded+"');background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none;opacity:0;clip-path:inset("+(j*12.5)+"% 0 "+(100-(j+1)*12.5)+"% 0);transition:"+(reduce?"none":"transform .85s cubic-bezier(.2,.7,.2,1),opacity .4s ease")+";";stage.append(el);slices.push(el);}ready=true;sync();};probe.src=exploded;
  const set=v=>{active=v;sync();};
- card.addEventListener("pointerenter",()=>set(true));card.addEventListener("pointerleave",()=>set(false));card.addEventListener("focus",()=>set(true));card.addEventListener("blur",()=>set(false));
- if(matchMedia("(hover: none) and (pointer: coarse)").matches&&"IntersectionObserver" in window){new IntersectionObserver(entries=>entries.forEach(e=>{if(e.intersectionRatio>=.8)set(true);else if(e.intersectionRatio<.4)set(false);}),{threshold:[0,.4,.8]}).observe(stage);}
+ bindCakePreview(card,stage,set);
 });
