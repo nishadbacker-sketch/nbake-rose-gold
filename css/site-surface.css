@@ -1,0 +1,13 @@
+/* Shared N BAKE page surface, copied from More from the Bakery.
+   Keep product photo backgrounds, cards, buttons and runway floor effects intact. */
+:root{
+  --nbake-bakery-base:#f3cfc2;
+  --nbake-bakery-surface:radial-gradient(50% 60% at 72% 40%,rgba(255,244,238,.55),rgba(255,244,238,0) 70%),radial-gradient(40% 50% at 10% 100%,rgba(120,50,70,.22),rgba(120,50,70,0) 70%),linear-gradient(135deg,#f3cfc2 0%,#dea195 42%,#b9727c 100%);
+}
+html{background:var(--nbake-bakery-base)}
+body{min-height:100vh;background:transparent;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--nbake-bakery-surface)}
+body > header,.collection-topbar{background:var(--nbake-bakery-surface);background-size:100vw 100svh;background-position:center top;background-repeat:no-repeat;background-color:var(--nbake-bakery-base)}
+main#top > .hero,main#top > .nbake-rose-continuous,main#top .nbake-rose,main#top #occasions,main#top #cakes,footer.nbake-partner-footer{background:transparent}
+main#top > .hero::after,main#top > .nbake-rose-continuous::before,main#top .nb-rose::before{display:none}
+@media(max-width:820px){html{background:var(--nbake-bakery-base)}body{background:transparent}}
