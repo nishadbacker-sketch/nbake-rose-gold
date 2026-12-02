@@ -120,6 +120,35 @@ function cards(id,list,o){
 
 if(document.getElementById("g-cakes")) cards("g-cakes",CAKES,{W:120,k:1.05,g:22,cx:"38%"});
 if(document.getElementById("g-treats")) cards("g-treats",TREATS,{W:120,k:1.05,g:22,cx:"38%"});
+// Occasion cards: desktop hover stays unchanged. Mobile opens only on intentional tap.
+const occasionMobile=matchMedia("(max-width: 820px), (hover: none) and (pointer: coarse)");
+let pendingOccasion=null;
+function bindOccasionNavigation(card,stage,set,artReady){
+  let pending=false,timer=null,generation=0;
+  const reset=()=>{generation++;clearTimeout(timer);timer=null;pending=false;if(pendingOccasion===card)pendingOccasion=null;set(false)};
+  card.addEventListener("pointerenter",e=>{if(!occasionMobile.matches&&e.pointerType!=="touch"&&!pending)set(true)});
+  card.addEventListener("pointerleave",e=>{if(!occasionMobile.matches&&e.pointerType!=="touch"&&!pending)set(false)});
+  card.addEventListener("focus",()=>{if(!occasionMobile.matches&&!pending)set(true)});
+  card.addEventListener("blur",()=>{if(!occasionMobile.matches&&!pending)set(false)});
+  card.addEventListener("click",async e=>{
+    if(!occasionMobile.matches&&e.pointerType!=="touch")return;
+    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(pendingOccasion)return;
+    pending=true;pendingOccasion=card;const token=++generation;
+    // Keep the original visible until the exploded image is ready; avoid trapping a customer on a failed image.
+    const loaded=await Promise.race([artReady,new Promise(resolve=>{timer=setTimeout(()=>resolve(false),4000)})]);
+    if(token!==generation||!pending)return;
+    clearTimeout(timer);timer=null;
+    if(!loaded){location.assign(card.href);return}
+    set(true);
+    // The slices take .85s to separate. Hold the fully separated cake for one full second.
+    timer=setTimeout(()=>{if(token===generation&&pending)location.assign(card.href)},(matchMedia("(prefers-reduced-motion: reduce)").matches?0:850)+1000);
+  });
+  window.addEventListener("pagehide",reset);
+  window.addEventListener("pageshow",e=>{if(e.persisted)reset()});
+}
+
 // Original photographs with animated horizontal slices of exploded artwork.
 const occasionSlugs=["for-her","for-him","boys","girls","birthday","baby-shower","wedding","engagement","anniversary","special-events"];
 const occasionLabels=[[[8,"right","Cake Topper","For Her"],[34,"left","Frosting","Velvety Buttercream"],[52,"right","Cream Layer","Rose Cream"],[62,"left","Sponge Layer","Vanilla Sponge"],[72,"right","Filling","Rose Cream"],[82,"left","Sponge Layer","Vanilla Sponge"]],[[10,"right","Cake Topper","For Him"],[31,"left","Frosting","Chocolate Buttercream"],[48,"right","Sponge Layer","Chocolate Sponge"],[59,"left","Filling","Chocolate Ganache"],[75,"right","Cream Layer","Signature Cream"]],[[10,"right","Decorations","Space Theme"],[24,"left","Frosting","Buttercream"],[39,"right","Sponge Layer","Chocolate Sponge"],[49,"left","Filling","Chocolate Cream"],[60,"right","Cream Layer","Vanilla Cream"]],[[15,"right","Decorations","Rosette Buttercream"],[28,"left","Artwork","Princess Theme"],[38,"right","Sponge Layer","Vanilla Sponge"],[48,"left","Filling","Vanilla Cream"],[65,"right","Frosting","Fondant Finish"]],[[8,"right","Cake Topper","Happy Birthday"],[30,"left","Frosting","Buttercream"],[43,"right","Sponge Layer","Vanilla Sponge"],[53,"left","Cream Layer","Vanilla Cream"],[65,"right","Filling","Milk Cream"]],[[8,"right","Cake Topper","Baby Shower"],[29,"left","Frosting","Buttercream"],[45,"right","Sponge Layer","Vanilla Sponge"],[57,"left","Cream Layer","Vanilla Cream"],[73,"right","Filling","Strawberry Cream"]],[[8,"right","Cake Topper","A New Beginning"],[23,"left","Decorations","Sugar Flowers"],[36,"right","Sponge Layer","Vanilla Sponge"],[48,"left","Filling","Rich Cream"],[65,"right","Sponge Layer","Chocolate Sponge"]],[[9,"right","Cake Topper","Engagement"],[22,"left","Decorations","Floral Details"],[38,"right","Frosting","Fondant Finish"],[52,"left","Sponge Layer","Vanilla Sponge"],[64,"right","Cream Layer","Rich Cream"],[75,"left","Filling","Strawberry Cream"]],[[8,"right","Cake Topper","Happy Anniversary"],[30,"left","Frosting","Buttercream"],[49,"right","Sponge Layer","Vanilla Sponge"],[58,"left","Cream Layer","Vanilla Cream"],[68,"right","Sponge Layer","Chocolate Sponge"],[77,"left","Filling","Chocolate Ganache"]],[[9,"right","Cake Topper","Eid Mubarak"],[33,"left","Frosting","Buttercream"],[52,"right","Sponge Layer","Vanilla Sponge"],[60,"left","Cream Layer","Rich Cream"],[69,"right","Sponge Layer","Chocolate Sponge"],[77,"left","Filling","Chocolate Ganache"]]];
@@ -134,9 +163,10 @@ occasionSlugs.forEach((slug,i)=>{
  if(original.complete&&original.naturalWidth)normalizeOriginal();else original.addEventListener("load",normalizeOriginal,{once:true});
  const exploded="assets/NBAKE-occasion-exploded-PNGs/"+slug+"-exploded.png";
  const probe=new Image();const slices=[];let ready=false,active=false;
+ let resolveArt;const artReady=new Promise(resolve=>{resolveArt=resolve});
  const labels=occasionLabels[i].map(([y,side,title,desc])=>{const el=document.createElement("div");el.className="hero-label "+side;el.style.cssText="--ly:"+y+"%;font-size:clamp(7px,.65vw,11px);z-index:5;width:23%;";const strong=document.createElement("strong");strong.textContent=title;const span=document.createElement("span");span.textContent=desc;el.append(strong,span);stage.append(el);return el;});
  const sync=()=>{const open=ready&&active;labels.forEach(el=>{el.style.opacity="0";el.style.transitionDelay="0s";});original.style.opacity=open?"0":"1";slices.forEach((el,j)=>{el.style.opacity=open?"1":"0";el.style.transform=open?"translateY(0)":"translateY("+((3.5-j)*7)+"%)";});};
- probe.onload=()=>{for(let j=0;j<8;j++){const el=document.createElement("div");el.setAttribute("aria-hidden","true");el.style.cssText="position:absolute;inset:0;background-image:url('"+exploded+"');background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none;opacity:0;clip-path:inset("+(j*12.5)+"% 0 "+(100-(j+1)*12.5)+"% 0);transition:"+(reduce?"none":"transform .85s cubic-bezier(.2,.7,.2,1),opacity .4s ease")+";";stage.append(el);slices.push(el);}ready=true;sync();};probe.src=exploded;
+ probe.onload=()=>{for(let j=0;j<8;j++){const el=document.createElement("div");el.setAttribute("aria-hidden","true");el.style.cssText="position:absolute;inset:0;background-image:url('"+exploded+"');background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none;opacity:0;clip-path:inset("+(j*12.5)+"% 0 "+(100-(j+1)*12.5)+"% 0);transition:"+(reduce?"none":"transform .85s cubic-bezier(.2,.7,.2,1),opacity .4s ease")+";";stage.append(el);slices.push(el);}ready=true;sync();resolveArt(true);};probe.onerror=()=>resolveArt(false);probe.src=exploded;
  const set=v=>{active=v;sync();};
- bindCakePreview(card,stage,set);
+ bindOccasionNavigation(card,stage,set,artReady);
 });
