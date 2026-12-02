@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/split-baby-shower.yml'
+      - 'scripts/split-baby-shower.py'
   workflow_dispatch:
 permissions:
   contents: write
