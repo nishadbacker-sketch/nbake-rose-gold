@@ -37,7 +37,7 @@
 <meta name="twitter:image" content="https://www.nbake.in/assets/logo/nbake.png">
 <meta name="application-name" content="N BAKE">
 <style>#treats .meta .treat-explore{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#925962}#treats .meta .treat-enquire{margin-top:9px}</style>
-<link rel="stylesheet" href="css/flavours-runway.css?v=1">
+<link rel="stylesheet" href="css/flavours-runway.css?v=2-tag-autoplay">
 </head>
 <body>
 <header><a class="logo" href="#top" aria-label="N BAKE home"><img width="1024" height="280" alt="N BAKE — Making every celebration sweeter" src="assets/logo/nbake.png"></a>
@@ -65,6 +65,7 @@
     <div class="nb-runway-stage" id="nbRunwayStage" aria-label="Cake flavour runway">
       <div class="nb-runway-floor" aria-hidden="true"></div>
       <div class="nb-runway-track" id="nbRunwayTrack"></div>
+      <div class="nb-flavour-tag" id="nbFlavourTag" aria-live="polite" aria-atomic="true"><span class="nb-flavour-ribbon">Premium</span><h3 id="nbRunwayName"></h3><span class="nb-flavour-connector" aria-hidden="true"></span></div>
       <button type="button" class="nb-runway-arrow prev" id="nbPrev" aria-label="Previous flavour">&#8249;</button>
       <button type="button" class="nb-runway-arrow next" id="nbNext" aria-label="Next flavour">&#8250;</button>
       <div class="nb-runway-detail" id="nbRunwayDetail" hidden role="region" aria-labelledby="nbDetailName">
@@ -76,7 +77,7 @@
     </div>
     <div class="nb-runway-info">
       <div class="nb-runway-copy" aria-live="polite" aria-atomic="true">
-        <h3 id="nbRunwayName"></h3><p id="nbRunwayNote"></p>
+        <p id="nbRunwayNote"></p>
       </div>
       <div class="nb-runway-controls">
         <select id="nbPicker" aria-label="Select cake flavour"></select>
@@ -85,7 +86,7 @@
     </div>
   </div>
 </section>
-<script src="js/flavours.js?v=runway-20261202"></script>
+<script src="js/flavours.js?v=tag-autoplay-20261202"></script>
 <section id="occasions">
   <h2>A Cake for Every Occasion</h2>
   <p class="sub">Find the right cake by who it is for and what you are celebrating.</p>

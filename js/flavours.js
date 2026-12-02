@@ -47,9 +47,9 @@ function render(){
  });
  picker.value=String(cur);name.textContent=desserts[cur].name;note.textContent=desserts[cur].note;order.href=url(cur);
 }
-function go(i,manual){if(manual)touched=Date.now();if(opened)closeDetail(false);cur=mod(i);render();}
-function openDetail(){opened=true;touched=Date.now();document.getElementById('nbDetailName').textContent=desserts[cur].name;document.getElementById('nbDetailNote').textContent=desserts[cur].note;document.getElementById('nbDetailOrder').href=url(cur);detail.hidden=false;render();close.focus({preventScroll:true});}
-function closeDetail(focus){opened=false;detail.hidden=true;touched=Date.now();render();if(focus!==false)items[cur].focus({preventScroll:true});}
+function go(i,manual){if(opened)closeDetail(false);cur=mod(i);render();schedule(4200);}
+function openDetail(){opened=true;touched=Date.now();document.getElementById('nbDetailName').textContent=desserts[cur].name;document.getElementById('nbDetailNote').textContent=desserts[cur].note;document.getElementById('nbDetailOrder').href=url(cur);detail.hidden=false;stage.classList.add('nb-detail-open');clearTimeout(timer);timer=null;render();close.focus({preventScroll:true});}
+function closeDetail(focus){opened=false;detail.hidden=true;stage.classList.remove('nb-detail-open');render();schedule(3000);if(focus!==false)items[cur].focus({preventScroll:true});}
 close.addEventListener('click',function(){closeDetail(true);});
 document.getElementById('nbPrev').addEventListener('click',function(){go(cur-1,true);});
 document.getElementById('nbNext').addEventListener('click',function(){go(cur+1,true);});
@@ -59,8 +59,15 @@ var startX=0,startY=0,lastSwipe=0;
 stage.addEventListener('touchstart',function(e){startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;},{passive:true});
 stage.addEventListener('touchend',function(e){if(opened||e.target.closest('.nb-runway-detail'))return;var dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){lastSwipe=Date.now();go(cur+(dx<0?1:-1),true);}},{passive:true});
 stage.addEventListener('wheel',function(e){if(opened)return;var dx=e.shiftKey?e.deltaY:e.deltaX;if(Math.abs(dx)<15||(!e.shiftKey&&Math.abs(e.deltaY)>Math.abs(dx)))return;e.preventDefault();if(Date.now()-lastWheel<650)return;lastWheel=Date.now();go(cur+(dx>0?1:-1),true);},{passive:false});
-function activate(on){visible=on;clearInterval(timer);timer=null;if(on&&!reduced.matches)timer=setInterval(function(){if(visible&&!opened&&!document.hidden&&Date.now()-touched>15000&&!section.contains(document.activeElement))go(cur+1,false);},4200);}
+// Start on entry, advance after a 3s hold, and resume after each 1.2s slide.
+function schedule(delay){
+ clearTimeout(timer);timer=null;
+ if(!visible||opened||document.hidden||reduced.matches)return;
+ timer=setTimeout(function(){timer=null;if(visible&&!opened&&!document.hidden&&!reduced.matches)go(cur+1,false);},delay);
+}
+function activate(on){if(visible===on)return;visible=on;schedule(3000);}
 render();requestAnimationFrame(function(){requestAnimationFrame(function(){track.classList.remove('is-initial');});});
-if('IntersectionObserver'in window)new IntersectionObserver(function(entries){activate(entries[0].isIntersecting&&entries[0].intersectionRatio>=.25);},{threshold:[0,.25]}).observe(section);else activate(true);
-window.addEventListener('resize',render,{passive:true});if(reduced.addEventListener)reduced.addEventListener('change',function(){activate(visible);});
+if('IntersectionObserver'in window)new IntersectionObserver(function(entries){activate(entries[0].isIntersecting&&entries[0].intersectionRatio>=.15);},{threshold:[0,.15]}).observe(stage);else activate(true);
+document.addEventListener('visibilitychange',function(){schedule(3000);});
+window.addEventListener('resize',render,{passive:true});if(reduced.addEventListener)reduced.addEventListener('change',function(){schedule(3000);});
 })();
