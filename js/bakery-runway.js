@@ -33,6 +33,11 @@ var items=desserts.map(function(d,i){
    cupcakePhoto.onload=function(){el.replaceChildren(cupcakePhoto);};
    cupcakePhoto.src='assets/treats/cupcakes.webp';
  }
+ if(d.name==='Cake Pops'){
+   var popsPhoto=new Image();popsPhoto.alt='Decorative cake pops';popsPhoto.decoding='async';
+   popsPhoto.onload=function(){el.replaceChildren(popsPhoto);};
+   popsPhoto.src='assets/treats/cake-pops.webp?v=1';
+ }
  track.append(el);
  el.addEventListener('click',function(){if(Date.now()-lastSwipe<350)return;window.location.assign(url(i));});
  picker.add(new Option(d.name,String(i)));
