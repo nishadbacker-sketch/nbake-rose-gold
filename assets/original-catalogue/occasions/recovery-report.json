@@ -1,0 +1,1163 @@
+{
+  "for-her": {
+    "source": "https://sites.google.com/view/n-bake/home/her",
+    "expected": 17,
+    "before": 16,
+    "matched": 0,
+    "added": 17,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-01.png",
+        "gallery": "assets/collections/for-her/recovered-original-01.webp",
+        "method": "download",
+        "sha256": "ba4e5e97090392a3f625f96a1bfb2fe904b703decfca8261aa44a5c2a2a78811",
+        "width": 347,
+        "height": 421
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-02.png",
+        "gallery": "assets/collections/for-her/recovered-original-02.webp",
+        "method": "download",
+        "sha256": "3692a1380ad8eaafb334a83ff4b45a4d8f12a922a6231eb8d407216eb32e8109",
+        "width": 373,
+        "height": 446
+      },
+      {
+        "source_index": 3,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-03.png",
+        "gallery": "assets/collections/for-her/recovered-original-03.webp",
+        "method": "download",
+        "sha256": "2d929d0588f306443d450aafd7e458397e1aa5434495a1d9cbd32ed4247230e9",
+        "width": 354,
+        "height": 428
+      },
+      {
+        "source_index": 4,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-04.png",
+        "gallery": "assets/collections/for-her/recovered-original-04.webp",
+        "method": "download",
+        "sha256": "3623bb0aee653618ff0a7ea1a518760be7b86e237b528b6b1cd715bda56e3a7f",
+        "width": 370,
+        "height": 452
+      },
+      {
+        "source_index": 5,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-05.png",
+        "gallery": "assets/collections/for-her/recovered-original-05.webp",
+        "method": "download",
+        "sha256": "9b2559181899b0a50f379e5b14a4ef124621ce6781a6fc05e7782dd7401224ab",
+        "width": 351,
+        "height": 420
+      },
+      {
+        "source_index": 6,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-06.png",
+        "gallery": "assets/collections/for-her/recovered-original-06.webp",
+        "method": "download",
+        "sha256": "a52813a99a0e9613da97393fb3d06240db65be2ef286e7fffb161082ad72c99e",
+        "width": 377,
+        "height": 380
+      },
+      {
+        "source_index": 7,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-07.png",
+        "gallery": "assets/collections/for-her/recovered-original-07.webp",
+        "method": "download",
+        "sha256": "01d5bcba28fcf67fbe4b8d39659be51348c2e4da8074502b9fd8fda88918adcb",
+        "width": 367,
+        "height": 399
+      },
+      {
+        "source_index": 8,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-08.png",
+        "gallery": "assets/collections/for-her/recovered-original-08.webp",
+        "method": "download",
+        "sha256": "7a5c678462b11d36cdb4e3c41dfe2fb5a3909cbcd99a7f9ce8d1a551fcda613f",
+        "width": 369,
+        "height": 384
+      },
+      {
+        "source_index": 9,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-09.png",
+        "gallery": "assets/collections/for-her/recovered-original-09.webp",
+        "method": "download",
+        "sha256": "b0c681ba88bd7cf2a752a2d4ab742fe7f7930f467003d96247ded14a5c8b82ac",
+        "width": 392,
+        "height": 378
+      },
+      {
+        "source_index": 10,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-10.png",
+        "gallery": "assets/collections/for-her/recovered-original-10.webp",
+        "method": "download",
+        "sha256": "4d0cd5c7218fdb4f33b29e6c7538a19e0876075a6a14042330f8b736d9a4cce0",
+        "width": 371,
+        "height": 393
+      },
+      {
+        "source_index": 11,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-11.png",
+        "gallery": "assets/collections/for-her/recovered-original-11.webp",
+        "method": "download",
+        "sha256": "fa92df656104aae885ca716639318ef1f594bfd3eb4618bd52d1f9ca24df8d42",
+        "width": 377,
+        "height": 393
+      },
+      {
+        "source_index": 12,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-12.png",
+        "gallery": "assets/collections/for-her/recovered-original-12.webp",
+        "method": "download",
+        "sha256": "f6e152cfee554b6b3424f1dec10334061eee31445c577bf36136945454d940d0",
+        "width": 407,
+        "height": 407
+      },
+      {
+        "source_index": 13,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-13.png",
+        "gallery": "assets/collections/for-her/recovered-original-13.webp",
+        "method": "download",
+        "sha256": "16be8f4c33a441d85dd8a0cad5be018eda7dce786608571998e71bedbac029ae",
+        "width": 524,
+        "height": 524
+      },
+      {
+        "source_index": 14,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-14.png",
+        "gallery": "assets/collections/for-her/recovered-original-14.webp",
+        "method": "download",
+        "sha256": "d8a0a0b366e338cd3dcbe589a0f82c466327d8b65bae62935e3549518b3db1c1",
+        "width": 483,
+        "height": 483
+      },
+      {
+        "source_index": 15,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-15.png",
+        "gallery": "assets/collections/for-her/recovered-original-15.webp",
+        "method": "download",
+        "sha256": "6f45034cb8ff1f35b223f764bcb032f2dbe3e9ba3888119645f1ea1930c69da6",
+        "width": 493,
+        "height": 493
+      },
+      {
+        "source_index": 16,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-16.png",
+        "gallery": "assets/collections/for-her/recovered-original-16.webp",
+        "method": "download",
+        "sha256": "97475b88b04555f3073267cce7ca3ce1a810047c121df6acbb45b5810ec023c9",
+        "width": 476,
+        "height": 476
+      },
+      {
+        "source_index": 17,
+        "archive": "assets/original-catalogue/occasions/for-her/photo-17.png",
+        "gallery": "assets/collections/for-her/recovered-original-17.webp",
+        "method": "download",
+        "sha256": "c90300ced35cd897d947342d158589f8051df42fc89133be6e46eba8e83fe6e7",
+        "width": 468,
+        "height": 468
+      }
+    ],
+    "after": 33
+  },
+  "for-him": {
+    "source": "https://sites.google.com/view/n-bake/home/him",
+    "expected": 6,
+    "before": 5,
+    "matched": 0,
+    "added": 6,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/for-him/photo-01.png",
+        "gallery": "assets/collections/for-him/recovered-original-01.webp",
+        "method": "download",
+        "sha256": "439da80f10d65a5ea524e86c5900740d4465f2ff5a210312d53d3f1aac4eaefb",
+        "width": 385,
+        "height": 385
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/for-him/photo-02.png",
+        "gallery": "assets/collections/for-him/recovered-original-02.webp",
+        "method": "download",
+        "sha256": "35e74fb1c174d7b0cf3d92f623a04ab4632674f32591319415a6c121afae2e59",
+        "width": 379,
+        "height": 379
+      },
+      {
+        "source_index": 3,
+        "archive": "assets/original-catalogue/occasions/for-him/photo-03.png",
+        "gallery": "assets/collections/for-him/recovered-original-03.webp",
+        "method": "download",
+        "sha256": "ad665bf504c9e484244a3cf277018b8d0a3bf71f43ed65dcddf9fd087f88c605",
+        "width": 383,
+        "height": 383
+      },
+      {
+        "source_index": 4,
+        "archive": "assets/original-catalogue/occasions/for-him/photo-04.png",
+        "gallery": "assets/collections/for-him/recovered-original-04.webp",
+        "method": "download",
+        "sha256": "7a0d26a4de65f51a2f965b4a9366137e7e5a3aabebf95783e190726c55369a39",
+        "width": 386,
+        "height": 386
+      },
+      {
+        "source_index": 5,
+        "archive": "assets/original-catalogue/occasions/for-him/photo-05.png",
+        "gallery": "assets/collections/for-him/recovered-original-05.webp",
+        "method": "download",
+        "sha256": "083d84c52c910a33fa8e6242fa487e3553f7dc81effd1c3b9a0597943f148e40",
+        "width": 388,
+        "height": 388
+      },
+      {
+        "source_index": 6,
+        "archive": "assets/original-catalogue/occasions/for-him/photo-06.png",
+        "gallery": "assets/collections/for-him/recovered-original-06.webp",
+        "method": "download",
+        "sha256": "5df9ef42acd17049d023318a9c7e787bc82dddb8cdce1712700e592883c9a8fe",
+        "width": 383,
+        "height": 383
+      }
+    ],
+    "after": 11
+  },
+  "boys": {
+    "source": "https://sites.google.com/view/n-bake/home/boys",
+    "expected": 14,
+    "before": 19,
+    "matched": 0,
+    "added": 14,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/boys/photo-01.png",
+        "gallery": "assets/collections/boys/recovered-original-01.webp",
+        "method": "download",
+        "sha256": "e43ea2b9f0ca3cabe0e84abc5f2674932267c3a7f2c936a03ed4b3210734bcbb",
+        "width": 497,
+        "height": 497
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/boys/photo-02.png",
+        "gallery": "assets/collections/boys/recovered-original-02.webp",
+        "method": "download",
+        "sha256": "e217f70ecb099d83cc91c4070899a7456a5278364dd2fdd7de13b6d7c66a872d",
+        "width": 493,
+        "height": 493
+      },
+      {
+        "source_index": 3,
+        "archive": "assets/original-catalogue/occasions/boys/photo-03.png",
+        "gallery": "assets/collections/boys/recovered-original-03.webp",
+        "method": "download",
+        "sha256": "f68e041b1a6786970579d69a129c7f891bc6fa79ee6005535b5f13a21db12e8f",
+        "width": 482,
+        "height": 482
+      },
+      {
+        "source_index": 4,
+        "archive": "assets/original-catalogue/occasions/boys/photo-04.png",
+        "gallery": "assets/collections/boys/recovered-original-04.webp",
+        "method": "download",
+        "sha256": "05f8ecd6ac0e3765a0a8faa1fb8b322147ad1a6f41d5a82ef0793f59e586649e",
+        "width": 505,
+        "height": 505
+      },
+      {
+        "source_index": 5,
+        "archive": "assets/original-catalogue/occasions/boys/photo-05.png",
+        "gallery": "assets/collections/boys/recovered-original-05.webp",
+        "method": "download",
+        "sha256": "21dd7b658807e561a7c5bc1f17cfdb442b171c8008d7e110e7fcf2f02644faad",
+        "width": 495,
+        "height": 495
+      },
+      {
+        "source_index": 6,
+        "archive": "assets/original-catalogue/occasions/boys/photo-06.png",
+        "gallery": "assets/collections/boys/recovered-original-06.webp",
+        "method": "download",
+        "sha256": "70ff3deec9b451ad7ab722c15db9e77247b87fcc0c40859db5e263824e02c4e9",
+        "width": 577,
+        "height": 577
+      },
+      {
+        "source_index": 7,
+        "archive": "assets/original-catalogue/occasions/boys/photo-07.png",
+        "gallery": "assets/collections/boys/recovered-original-07.webp",
+        "method": "download",
+        "sha256": "6074d4d38a614cfccf849ffbe2857b3d964b81ecafa2a2753174be7139b5025d",
+        "width": 602,
+        "height": 602
+      },
+      {
+        "source_index": 8,
+        "archive": "assets/original-catalogue/occasions/boys/photo-08.png",
+        "gallery": "assets/collections/boys/recovered-original-08.webp",
+        "method": "download",
+        "sha256": "8763c72c48bc7925d082f6f7486084cb9e90282b9e45512e3da05851bc7ce3aa",
+        "width": 582,
+        "height": 582
+      },
+      {
+        "source_index": 9,
+        "archive": "assets/original-catalogue/occasions/boys/photo-09.png",
+        "gallery": "assets/collections/boys/recovered-original-09.webp",
+        "method": "download",
+        "sha256": "beb8b8019540eedc8650d8648204d3c7a4454301e095f6fda46d7fad452b93ed",
+        "width": 370,
+        "height": 370
+      },
+      {
+        "source_index": 10,
+        "archive": "assets/original-catalogue/occasions/boys/photo-10.png",
+        "gallery": "assets/collections/boys/recovered-original-10.webp",
+        "method": "download",
+        "sha256": "226010d4bd72e3fa380574d7a1f90d063f21d8a476466b6bfbc3504363b41218",
+        "width": 409,
+        "height": 409
+      },
+      {
+        "source_index": 11,
+        "archive": "assets/original-catalogue/occasions/boys/photo-11.png",
+        "gallery": "assets/collections/boys/recovered-original-11.webp",
+        "method": "download",
+        "sha256": "e5fd52aab4b54aa0bdbb5e52d42dd631e7da02a058b2208b42af64c4af1d77cd",
+        "width": 353,
+        "height": 458
+      },
+      {
+        "source_index": 12,
+        "archive": "assets/original-catalogue/occasions/boys/photo-12.png",
+        "gallery": "assets/collections/boys/recovered-original-12.webp",
+        "method": "download",
+        "sha256": "9f61ca3459036766dffd07c90db41600763f43577061ae51ddec176b58ed4fa4",
+        "width": 376,
+        "height": 479
+      },
+      {
+        "source_index": 13,
+        "archive": "assets/original-catalogue/occasions/boys/photo-13.png",
+        "gallery": "assets/collections/boys/recovered-original-13.webp",
+        "method": "download",
+        "sha256": "be577fd646ad00a3798848f9208050cd981922565f159ac41f0f70e94007f5e6",
+        "width": 384,
+        "height": 485
+      },
+      {
+        "source_index": 14,
+        "archive": "assets/original-catalogue/occasions/boys/photo-14.png",
+        "gallery": "assets/collections/boys/recovered-original-14.webp",
+        "method": "download",
+        "sha256": "092cb0b08736110e249c3f2d8b214e081114b82516af064ce58b4e95fc7f0aa5",
+        "width": 393,
+        "height": 491
+      }
+    ],
+    "after": 33
+  },
+  "girls": {
+    "source": "https://sites.google.com/view/n-bake/home/girls",
+    "expected": 24,
+    "before": 24,
+    "matched": 24,
+    "added": 0,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/girls/photo-01.png",
+        "gallery": "assets/collections/girls/original-01.webp",
+        "method": "download",
+        "sha256": "09e5b4671961c0d1026c4b40e138273374c13c9ee2b2c393b6fc280a12891131",
+        "width": 331,
+        "height": 331
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/girls/photo-02.png",
+        "gallery": "assets/collections/girls/original-02.webp",
+        "method": "download",
+        "sha256": "1f499179d929431740a517b464cc3804e4653fa93e6d38e2cca34041be866f4c",
+        "width": 317,
+        "height": 317
+      },
+      {
+        "source_index": 3,
+        "archive": "assets/original-catalogue/occasions/girls/photo-03.png",
+        "gallery": "assets/collections/girls/original-03.webp",
+        "method": "download",
+        "sha256": "770bf4e143ec0bf0965c4d1747b3d34a72414230629c86cf18346f3d90474cb1",
+        "width": 337,
+        "height": 337
+      },
+      {
+        "source_index": 4,
+        "archive": "assets/original-catalogue/occasions/girls/photo-04.png",
+        "gallery": "assets/collections/girls/original-04.webp",
+        "method": "download",
+        "sha256": "e0b7b25173136463da0b7d37e1c6622303bee767092fbf7e2d40be985f7cc310",
+        "width": 331,
+        "height": 331
+      },
+      {
+        "source_index": 5,
+        "archive": "assets/original-catalogue/occasions/girls/photo-05.png",
+        "gallery": "assets/collections/girls/original-05.webp",
+        "method": "download",
+        "sha256": "bf63bd15d61a0a6c53df1ff3372782e77b6ad47bc661b321bfadb1b93c146995",
+        "width": 328,
+        "height": 328
+      },
+      {
+        "source_index": 6,
+        "archive": "assets/original-catalogue/occasions/girls/photo-06.png",
+        "gallery": "assets/collections/girls/original-06.webp",
+        "method": "download",
+        "sha256": "805e93d2d63d8635b14165f76052e9460d592e7fc49284267509dcc7924eb058",
+        "width": 313,
+        "height": 313
+      },
+      {
+        "source_index": 7,
+        "archive": "assets/original-catalogue/occasions/girls/photo-07.png",
+        "gallery": "assets/collections/girls/original-07.webp",
+        "method": "download",
+        "sha256": "934324235bd6f75d5b4243cb0040adc716af31939cdf52d6317dbb3fac3ba1d4",
+        "width": 228,
+        "height": 345
+      },
+      {
+        "source_index": 8,
+        "archive": "assets/original-catalogue/occasions/girls/photo-08.png",
+        "gallery": "assets/collections/girls/original-08.webp",
+        "method": "download",
+        "sha256": "a4f3b02d85e90d849f5e14955f9f89a207f9dcba5d7bbb15bd7d41b83798780d",
+        "width": 225,
+        "height": 340
+      },
+      {
+        "source_index": 9,
+        "archive": "assets/original-catalogue/occasions/girls/photo-09.png",
+        "gallery": "assets/collections/girls/original-09.webp",
+        "method": "download",
+        "sha256": "d75e964258ce238320217c578d942d76cbdc9064d3a3967ff3e6457a7ff18bcc",
+        "width": 230,
+        "height": 348
+      },
+      {
+        "source_index": 10,
+        "archive": "assets/original-catalogue/occasions/girls/photo-10.png",
+        "gallery": "assets/collections/girls/original-10.webp",
+        "method": "download",
+        "sha256": "9c5a88b8fcf551b98e22210f2ccc3e54242197543e87e08851eb0c0eb2e6fda4",
+        "width": 195,
+        "height": 295
+      },
+      {
+        "source_index": 11,
+        "archive": "assets/original-catalogue/occasions/girls/photo-11.png",
+        "gallery": "assets/collections/girls/original-11.webp",
+        "method": "download",
+        "sha256": "566d57b1c3abceb5e8d497a203bb4d2e16cbce2395ebc83db7cba418d748d24b",
+        "width": 662,
+        "height": 986
+      },
+      {
+        "source_index": 12,
+        "archive": "assets/original-catalogue/occasions/girls/photo-12.png",
+        "gallery": "assets/collections/girls/original-12.webp",
+        "method": "download",
+        "sha256": "7d6e3120ffdf00f925ee529fa32bb4895b6b1270d25c7f9e259a5e40ec489530",
+        "width": 721,
+        "height": 1051
+      },
+      {
+        "source_index": 13,
+        "archive": "assets/original-catalogue/occasions/girls/photo-13.png",
+        "gallery": "assets/collections/girls/original-13.webp",
+        "method": "download",
+        "sha256": "127321fc3bb7d90c5fd54caa976c00972039aac022c080cbfdcb5788170bfc95",
+        "width": 469,
+        "height": 467
+      },
+      {
+        "source_index": 14,
+        "archive": "assets/original-catalogue/occasions/girls/photo-14.png",
+        "gallery": "assets/collections/girls/original-14.webp",
+        "method": "download",
+        "sha256": "a547023646a253b885a23dcb51d96307c238043b7ec4fb423e39203600138881",
+        "width": 487,
+        "height": 493
+      },
+      {
+        "source_index": 15,
+        "archive": "assets/original-catalogue/occasions/girls/photo-15.png",
+        "gallery": "assets/collections/girls/original-15.webp",
+        "method": "download",
+        "sha256": "0d9228150f0b9a52ff1a9aa968ffd5dce89ee5508fdcceef079e1447be38a9ca",
+        "width": 498,
+        "height": 503
+      },
+      {
+        "source_index": 16,
+        "archive": "assets/original-catalogue/occasions/girls/photo-16.png",
+        "gallery": "assets/collections/girls/original-16.webp",
+        "method": "download",
+        "sha256": "df452f6754a16cad01ceee625227cd442c537a30d6a224a33a8d5d579d87f72d",
+        "width": 819,
+        "height": 819
+      },
+      {
+        "source_index": 17,
+        "archive": "assets/original-catalogue/occasions/girls/photo-17.png",
+        "gallery": "assets/collections/girls/original-17.webp",
+        "method": "download",
+        "sha256": "5489793dc37f04938b92d1a353f7334c49f90ee684ec522cfa536a738499de3a",
+        "width": 370,
+        "height": 430
+      },
+      {
+        "source_index": 18,
+        "archive": "assets/original-catalogue/occasions/girls/photo-18.png",
+        "gallery": "assets/collections/girls/original-18.webp",
+        "method": "download",
+        "sha256": "3af8629afca008dfc0e25dd251f554e3dd33362e54ff80a66ce45480d9f1debc",
+        "width": 549,
+        "height": 601
+      },
+      {
+        "source_index": 19,
+        "archive": "assets/original-catalogue/occasions/girls/photo-19.png",
+        "gallery": "assets/collections/girls/original-19.webp",
+        "method": "download",
+        "sha256": "ad480e64bfc58e0c7caec15c784a776d8d066195e5976b43f937a2c5d0cc473e",
+        "width": 560,
+        "height": 603
+      },
+      {
+        "source_index": 20,
+        "archive": "assets/original-catalogue/occasions/girls/photo-20.png",
+        "gallery": "assets/collections/girls/original-20.webp",
+        "method": "download",
+        "sha256": "d8460271f497c32e7c4eb523df32fd7b2fcc17e0b8d0dc222cf849a8c31816ca",
+        "width": 584,
+        "height": 639
+      },
+      {
+        "source_index": 21,
+        "archive": "assets/original-catalogue/occasions/girls/photo-21.png",
+        "gallery": "assets/collections/girls/original-21.webp",
+        "method": "download",
+        "sha256": "7dc56b2cae8de0a392e2e36c7aa4b4202ccb4963ee7b2a433a44f7072cb37de7",
+        "width": 450,
+        "height": 450
+      },
+      {
+        "source_index": 22,
+        "archive": "assets/original-catalogue/occasions/girls/photo-22.png",
+        "gallery": "assets/collections/girls/original-22.webp",
+        "method": "download",
+        "sha256": "7cfc6e96b497bfac3dd0c9abcacc95b670509a401a3a675673defcc1a9ea2e58",
+        "width": 409,
+        "height": 409
+      },
+      {
+        "source_index": 23,
+        "archive": "assets/original-catalogue/occasions/girls/photo-23.png",
+        "gallery": "assets/collections/girls/original-23.webp",
+        "method": "download",
+        "sha256": "6ad71a5e9cf0f3809c5f57e0a06c4ef73337ffff149bba2208dc8b841d592a22",
+        "width": 406,
+        "height": 406
+      },
+      {
+        "source_index": 24,
+        "archive": "assets/original-catalogue/occasions/girls/photo-24.png",
+        "gallery": "assets/collections/girls/original-24.webp",
+        "method": "download",
+        "sha256": "c002e260f940cce3ac344bf6009f1d01da80c8de42bf68aa52aeada5529402eb",
+        "width": 450,
+        "height": 450
+      }
+    ],
+    "after": 24
+  },
+  "birthday": {
+    "source": "https://sites.google.com/view/n-bake/birthday",
+    "expected": 24,
+    "before": 25,
+    "matched": 0,
+    "added": 24,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-01.png",
+        "gallery": "assets/collections/birthday/recovered-original-01.webp",
+        "method": "download",
+        "sha256": "8a423365c7abbfdbf7b0e67a4a0579e792efc64a4004b60fa8e4bbeb793c5efa",
+        "width": 391,
+        "height": 391
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-02.png",
+        "gallery": "assets/collections/birthday/recovered-original-02.webp",
+        "method": "download",
+        "sha256": "adb131c1ebb3e2dc203946e4e3f95c18ef333cdc39cf6bcbf2f938857b19f501",
+        "width": 378,
+        "height": 378
+      },
+      {
+        "source_index": 3,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-03.png",
+        "gallery": "assets/collections/birthday/recovered-original-03.webp",
+        "method": "download",
+        "sha256": "80bc07ee39b4fc6f49fe223364a8327eb0a0666f2e0f9b82b9d444dabf907a4f",
+        "width": 379,
+        "height": 379
+      },
+      {
+        "source_index": 4,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-04.png",
+        "gallery": "assets/collections/birthday/recovered-original-04.webp",
+        "method": "download",
+        "sha256": "fb1aff516284afc13adabb15d5e3af9d974b4dd36cdfcccfa0a4f390025e125c",
+        "width": 372,
+        "height": 372
+      },
+      {
+        "source_index": 5,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-05.png",
+        "gallery": "assets/collections/birthday/recovered-original-05.webp",
+        "method": "download",
+        "sha256": "f3d24eebdaac45cf63adb32e22c6126116dfc625e6c3a409c89b4da20cb6539d",
+        "width": 388,
+        "height": 388
+      },
+      {
+        "source_index": 6,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-06.png",
+        "gallery": "assets/collections/birthday/recovered-original-06.webp",
+        "method": "download",
+        "sha256": "9e9cbf59f77f96f97c74283a6167cc933a9ce52427480c31e49a712abbc28051",
+        "width": 375,
+        "height": 375
+      },
+      {
+        "source_index": 7,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-07.png",
+        "gallery": "assets/collections/birthday/recovered-original-07.webp",
+        "method": "download",
+        "sha256": "080578f9d9564ab17b63e4b7a59db8cdcea3a2fb7108a855f03d75c66dc51f24",
+        "width": 331,
+        "height": 331
+      },
+      {
+        "source_index": 8,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-08.png",
+        "gallery": "assets/collections/birthday/recovered-original-08.webp",
+        "method": "download",
+        "sha256": "b157d33c65a16bdf438f0ec5555156374a46f3a5dc2b75cdf4c466c127dd77a2",
+        "width": 749,
+        "height": 749
+      },
+      {
+        "source_index": 9,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-09.png",
+        "gallery": "assets/collections/birthday/recovered-original-09.webp",
+        "method": "download",
+        "sha256": "ef42095e8734a1c0ea8a5d2d5037c439f7b4971f4ae0b63d1fc7996a1c59d96c",
+        "width": 728,
+        "height": 728
+      },
+      {
+        "source_index": 10,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-10.png",
+        "gallery": "assets/collections/birthday/recovered-original-10.webp",
+        "method": "download",
+        "sha256": "580a06580c05f12fd0f574a0f28ac58927c1039f3275326d3459c08448a0ded3",
+        "width": 349,
+        "height": 349
+      },
+      {
+        "source_index": 11,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-11.png",
+        "gallery": "assets/collections/birthday/recovered-original-11.webp",
+        "method": "download",
+        "sha256": "1248e4b95f05c77208e35e9da9bd99b535f37981e6b9db6ea78a0e1d9797cb9b",
+        "width": 371,
+        "height": 371
+      },
+      {
+        "source_index": 12,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-12.png",
+        "gallery": "assets/collections/birthday/recovered-original-12.webp",
+        "method": "download",
+        "sha256": "f0e8cc6ba2045ae564f23a934834df68e0f4338ef1a758f1f1acf3a004eeb58a",
+        "width": 679,
+        "height": 679
+      },
+      {
+        "source_index": 13,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-13.png",
+        "gallery": "assets/collections/birthday/recovered-original-13.webp",
+        "method": "download",
+        "sha256": "3af86b8527e90d2f4cf3b86f97a06faf71cb3a6414fe579a7fdced43645df078",
+        "width": 356,
+        "height": 356
+      },
+      {
+        "source_index": 14,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-14.png",
+        "gallery": "assets/collections/birthday/recovered-original-14.webp",
+        "method": "download",
+        "sha256": "68c660edbabc4b3454c82447eede71d68bdffd3d6e74018ec6155e1cbb161132",
+        "width": 359,
+        "height": 359
+      },
+      {
+        "source_index": 15,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-15.png",
+        "gallery": "assets/collections/birthday/recovered-original-15.webp",
+        "method": "download",
+        "sha256": "e7c121c88f9c25d2a7f558f924a04964ece4c383e4b80718f036cae60d3faaf6",
+        "width": 342,
+        "height": 342
+      },
+      {
+        "source_index": 16,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-16.png",
+        "gallery": "assets/collections/birthday/recovered-original-16.webp",
+        "method": "download",
+        "sha256": "758059194cf839d6be08e754c4e7be23aac3249008e6ade552ee684b675fd14d",
+        "width": 340,
+        "height": 340
+      },
+      {
+        "source_index": 17,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-17.png",
+        "gallery": "assets/collections/birthday/recovered-original-17.webp",
+        "method": "download",
+        "sha256": "fb9dceb3b91ce987c1946e5bd9468ebecdf5a9069acc81fe0347417348b03cae",
+        "width": 343,
+        "height": 343
+      },
+      {
+        "source_index": 18,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-18.png",
+        "gallery": "assets/collections/birthday/recovered-original-18.webp",
+        "method": "download",
+        "sha256": "2adf74c0b9f7de1091beb4128302cc0fdf085a1b8b92aec4ab1b34fb6b72c44a",
+        "width": 339,
+        "height": 339
+      },
+      {
+        "source_index": 19,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-19.png",
+        "gallery": "assets/collections/birthday/recovered-original-19.webp",
+        "method": "download",
+        "sha256": "cc64f8e81b6348ccb3174949eb4f41388991c6c583ccdfb2f7f33287f5468eba",
+        "width": 755,
+        "height": 315
+      },
+      {
+        "source_index": 20,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-20.png",
+        "gallery": "assets/collections/birthday/recovered-original-20.webp",
+        "method": "download",
+        "sha256": "977da65e156f6a9eca28a4371931ea11f0d55d4459026fb19cdee007e516caf2",
+        "width": 750,
+        "height": 327
+      },
+      {
+        "source_index": 21,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-21.png",
+        "gallery": "assets/collections/birthday/recovered-original-21.webp",
+        "method": "download",
+        "sha256": "79b3bb02f1554131065d70a8402e987f2dfb9da6a8311904312d23cc149a9a96",
+        "width": 770,
+        "height": 329
+      },
+      {
+        "source_index": 22,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-22.png",
+        "gallery": "assets/collections/birthday/recovered-original-22.webp",
+        "method": "download",
+        "sha256": "62cbd46888305798a52dd653d4de61f856dc5063a116c86ee25fc32b4d8e1919",
+        "width": 756,
+        "height": 315
+      },
+      {
+        "source_index": 23,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-23.png",
+        "gallery": "assets/collections/birthday/recovered-original-23.webp",
+        "method": "download",
+        "sha256": "454c4300dbfabfb259812c67b22d87bb0598d46a0a35691fe450d1847ed5f58b",
+        "width": 742,
+        "height": 317
+      },
+      {
+        "source_index": 24,
+        "archive": "assets/original-catalogue/occasions/birthday/photo-24.png",
+        "gallery": "assets/collections/birthday/recovered-original-24.webp",
+        "method": "download",
+        "sha256": "8a1736a70afe0ddef300324fae80aae267e1988587c81e315a2f353bd4dd58bb",
+        "width": 741,
+        "height": 323
+      }
+    ],
+    "after": 49
+  },
+  "baby-shower": {
+    "source": "https://sites.google.com/view/n-bake/home/baby-shower",
+    "expected": 2,
+    "before": 9,
+    "matched": 0,
+    "added": 2,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/baby-shower/photo-01.png",
+        "gallery": "assets/collections/baby-shower/recovered-original-01.webp",
+        "method": "download",
+        "sha256": "c7549aeb463949a01c86318c86e266366ccfcfdb8bc8a32965155d558a3f59a7",
+        "width": 1280,
+        "height": 382
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/baby-shower/photo-02.png",
+        "gallery": "assets/collections/baby-shower/recovered-original-02.webp",
+        "method": "download",
+        "sha256": "de29259be8bc03508702aa1e6a00704df0fbd87b2364b70e156a06bfa78a8739",
+        "width": 1280,
+        "height": 392
+      }
+    ],
+    "after": 11
+  },
+  "wedding": {
+    "source": "https://sites.google.com/view/n-bake/wedding",
+    "expected": 0,
+    "before": 7,
+    "matched": 0,
+    "added": 0,
+    "unavailable": [],
+    "photos": []
+  },
+  "engagement": {
+    "source": "https://sites.google.com/view/n-bake/wedding/engagement",
+    "expected": 16,
+    "before": 17,
+    "matched": 0,
+    "added": 16,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-01.png",
+        "gallery": "assets/collections/engagement/recovered-original-01.webp",
+        "method": "download",
+        "sha256": "46af2956805a519947e9af206f4e04a0e24bf7f6ff5df714e0f946e9a93c5878",
+        "width": 381,
+        "height": 527
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-02.png",
+        "gallery": "assets/collections/engagement/recovered-original-02.webp",
+        "method": "download",
+        "sha256": "eb47469a1816891068b16d21963b6154587aecb0d0c57cd38eae0364afea2de6",
+        "width": 366,
+        "height": 483
+      },
+      {
+        "source_index": 3,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-03.png",
+        "gallery": "assets/collections/engagement/recovered-original-03.webp",
+        "method": "download",
+        "sha256": "f9619b058e9cd1a82fa34723053590bdf4c53bcdd514e02ee38c9849dda576e7",
+        "width": 365,
+        "height": 489
+      },
+      {
+        "source_index": 4,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-04.png",
+        "gallery": "assets/collections/engagement/recovered-original-04.webp",
+        "method": "download",
+        "sha256": "4a9a7fcdfce15dabe560ae4be3251e5e5ac1c4146cbb5e2857d5c840e7c2f795",
+        "width": 390,
+        "height": 518
+      },
+      {
+        "source_index": 5,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-05.png",
+        "gallery": "assets/collections/engagement/recovered-original-05.webp",
+        "method": "download",
+        "sha256": "54153bdbb7563fa1e99f2493893d421aa3441bb64e86e317152941804608cd23",
+        "width": 356,
+        "height": 484
+      },
+      {
+        "source_index": 6,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-06.png",
+        "gallery": "assets/collections/engagement/recovered-original-06.webp",
+        "method": "download",
+        "sha256": "a7b74e61a8dad8d94049bf6fb07cc07696b5be905f7f65aa04371be03319b156",
+        "width": 363,
+        "height": 508
+      },
+      {
+        "source_index": 7,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-07.png",
+        "gallery": "assets/collections/engagement/recovered-original-07.webp",
+        "method": "download",
+        "sha256": "79acd5e9a9b30125a0161def2ced986e187c620fcbafe1220d62003153b67b8b",
+        "width": 348,
+        "height": 489
+      },
+      {
+        "source_index": 8,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-08.png",
+        "gallery": "assets/collections/engagement/recovered-original-08.webp",
+        "method": "download",
+        "sha256": "135afc179a9cfc1e059fe4d2bd919e2e57cc704230eea3d83e692749c923380b",
+        "width": 361,
+        "height": 501
+      },
+      {
+        "source_index": 9,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-09.png",
+        "gallery": "assets/collections/engagement/recovered-original-09.webp",
+        "method": "download",
+        "sha256": "063cdb021b49f63dbe754d3126ae15fd419c88c95bdff47d6b8a3419249402c7",
+        "width": 359,
+        "height": 472
+      },
+      {
+        "source_index": 10,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-10.png",
+        "gallery": "assets/collections/engagement/recovered-original-10.webp",
+        "method": "download",
+        "sha256": "7536e16ced32736c17412565063fb76522f223c41ca9181c7b5104dc28d8a1a8",
+        "width": 358,
+        "height": 487
+      },
+      {
+        "source_index": 11,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-11.png",
+        "gallery": "assets/collections/engagement/recovered-original-11.webp",
+        "method": "download",
+        "sha256": "da11fb13e64d16a8cec0b7d710d601914fd6fa19b55c7c2079a1821be00a0d66",
+        "width": 351,
+        "height": 497
+      },
+      {
+        "source_index": 12,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-12.png",
+        "gallery": "assets/collections/engagement/recovered-original-12.webp",
+        "method": "download",
+        "sha256": "1d01e920d856a65b56aeffe7f1ed8cf1ca942433249f1642747f7a0b7676ed96",
+        "width": 345,
+        "height": 477
+      },
+      {
+        "source_index": 13,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-13.png",
+        "gallery": "assets/collections/engagement/recovered-original-13.webp",
+        "method": "download",
+        "sha256": "e84236d5f07a45a055b090329fbf957b9934b46a3a9b6d79879ee4dd0f30e31e",
+        "width": 764,
+        "height": 338
+      },
+      {
+        "source_index": 14,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-14.png",
+        "gallery": "assets/collections/engagement/recovered-original-14.webp",
+        "method": "download",
+        "sha256": "d4099f2765112827e03f9db3b1ada6c8673c59510313bbd77ff0ca626f532635",
+        "width": 768,
+        "height": 349
+      },
+      {
+        "source_index": 15,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-15.png",
+        "gallery": "assets/collections/engagement/recovered-original-15.webp",
+        "method": "download",
+        "sha256": "43eae3550c98b6e3583b31b6e41f2b80e67bf50701d6ffe2a7339c84477ccc4f",
+        "width": 736,
+        "height": 332
+      },
+      {
+        "source_index": 16,
+        "archive": "assets/original-catalogue/occasions/engagement/photo-16.png",
+        "gallery": "assets/collections/engagement/recovered-original-16.webp",
+        "method": "download",
+        "sha256": "c2f38f11551a967858ca3f5eec316d1f1115826ae73e5d52300215f2cecd3330",
+        "width": 767,
+        "height": 346
+      }
+    ],
+    "after": 33
+  },
+  "anniversary": {
+    "source": "https://sites.google.com/view/n-bake/wedding/anniversary",
+    "expected": 8,
+    "before": 9,
+    "matched": 0,
+    "added": 8,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/anniversary/photo-01.png",
+        "gallery": "assets/collections/anniversary/recovered-original-01.webp",
+        "method": "download",
+        "sha256": "4a240aaeb2caf84d536a23450d65c7a314cdaf290074096753d40c9595258015",
+        "width": 369,
+        "height": 497
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/anniversary/photo-02.png",
+        "gallery": "assets/collections/anniversary/recovered-original-02.webp",
+        "method": "download",
+        "sha256": "49b6e7afd0f19e8c6e1b638c52639df7b1df35fb760181756d55317845f4a22b",
+        "width": 365,
+        "height": 486
+      },
+      {
+        "source_index": 3,
+        "archive": "assets/original-catalogue/occasions/anniversary/photo-03.png",
+        "gallery": "assets/collections/anniversary/recovered-original-03.webp",
+        "method": "download",
+        "sha256": "f950e858ef2f2afbf43121be72c693ee90416f304506db7c94ef95aa28ebf6e8",
+        "width": 388,
+        "height": 506
+      },
+      {
+        "source_index": 4,
+        "archive": "assets/original-catalogue/occasions/anniversary/photo-04.png",
+        "gallery": "assets/collections/anniversary/recovered-original-04.webp",
+        "method": "download",
+        "sha256": "be466ba9fc8dc0e77c94c88518777691e50fd2d627b83febf202ecd5c202cd8f",
+        "width": 387,
+        "height": 486
+      },
+      {
+        "source_index": 5,
+        "archive": "assets/original-catalogue/occasions/anniversary/photo-05.png",
+        "gallery": "assets/collections/anniversary/recovered-original-05.webp",
+        "method": "download",
+        "sha256": "d853e2be03e82922d91a4a2ace2e407cfb4992f2f94244b525bcaeaaa3f64d73",
+        "width": 376,
+        "height": 499
+      },
+      {
+        "source_index": 6,
+        "archive": "assets/original-catalogue/occasions/anniversary/photo-06.png",
+        "gallery": "assets/collections/anniversary/recovered-original-06.webp",
+        "method": "download",
+        "sha256": "3251f253e102b318df7ba6bd7e13f4977159b4c0574e836657180009a5c2b481",
+        "width": 374,
+        "height": 489
+      },
+      {
+        "source_index": 7,
+        "archive": "assets/original-catalogue/occasions/anniversary/photo-07.png",
+        "gallery": "assets/collections/anniversary/recovered-original-07.webp",
+        "method": "download",
+        "sha256": "bb0079807d532809db0485fd00b62dfacc5ee0d37ca104eeef515ed7ed1ccdf7",
+        "width": 383,
+        "height": 501
+      },
+      {
+        "source_index": 8,
+        "archive": "assets/original-catalogue/occasions/anniversary/photo-08.png",
+        "gallery": "assets/collections/anniversary/recovered-original-08.webp",
+        "method": "download",
+        "sha256": "1d1710be22cbc51a35e98008240c9560e96d0ea75f25828666c590fa8c0de60f",
+        "width": 371,
+        "height": 494
+      }
+    ],
+    "after": 17
+  },
+  "special-events": {
+    "source": "https://sites.google.com/view/n-bake/events",
+    "expected": 6,
+    "before": 7,
+    "matched": 0,
+    "added": 6,
+    "unavailable": [],
+    "photos": [
+      {
+        "source_index": 1,
+        "archive": "assets/original-catalogue/occasions/special-events/photo-01.png",
+        "gallery": "assets/collections/special-events/recovered-original-01.webp",
+        "method": "download",
+        "sha256": "ac385a597cff1e0b770b0a55cf3dc2c54ac68f3a96851b6cb1224b974f890852",
+        "width": 408,
+        "height": 408
+      },
+      {
+        "source_index": 2,
+        "archive": "assets/original-catalogue/occasions/special-events/photo-02.png",
+        "gallery": "assets/collections/special-events/recovered-original-02.webp",
+        "method": "download",
+        "sha256": "217b1d26c86c5ecf51536f5a16703a4caa1c5ffc6e7ca0d06de29c8502a3f463",
+        "width": 370,
+        "height": 370
+      },
+      {
+        "source_index": 3,
+        "archive": "assets/original-catalogue/occasions/special-events/photo-03.png",
+        "gallery": "assets/collections/special-events/recovered-original-03.webp",
+        "method": "download",
+        "sha256": "353b9bc0ea9fbce7a1166b4973431a19c878b86c7cb08fe3fd36ea88a84e6342",
+        "width": 381,
+        "height": 381
+      },
+      {
+        "source_index": 4,
+        "archive": "assets/original-catalogue/occasions/special-events/photo-04.png",
+        "gallery": "assets/collections/special-events/recovered-original-04.webp",
+        "method": "download",
+        "sha256": "fbba3fae34931de1ade670571891d381d4f990b3fbb1072547cf93de40adc4a5",
+        "width": 386,
+        "height": 386
+      },
+      {
+        "source_index": 5,
+        "archive": "assets/original-catalogue/occasions/special-events/photo-05.png",
+        "gallery": "assets/collections/special-events/recovered-original-05.webp",
+        "method": "download",
+        "sha256": "75e17472553aa801e78613787e8b393d7f358ffc134c8e097f4ed9529fc8e1ac",
+        "width": 385,
+        "height": 385
+      },
+      {
+        "source_index": 6,
+        "archive": "assets/original-catalogue/occasions/special-events/photo-06.png",
+        "gallery": "assets/collections/special-events/recovered-original-06.webp",
+        "method": "download",
+        "sha256": "68671a753b1ffe4aafef699c6d2516bbe4c9b6baea9a9848820e7492e6be7100",
+        "width": 380,
+        "height": 380
+      }
+    ],
+    "after": 13
+  }
+}
