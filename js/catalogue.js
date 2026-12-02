@@ -118,7 +118,7 @@ function cards(id,list,o){
   });
 }
 
-cards("g-cakes",CAKES,{W:120,k:1.05,g:22,cx:"38%"});
+if(document.getElementById("g-cakes")) cards("g-cakes",CAKES,{W:120,k:1.05,g:22,cx:"38%"});
 if(document.getElementById("g-treats")) cards("g-treats",TREATS,{W:120,k:1.05,g:22,cx:"38%"});
 // Original photographs with animated horizontal slices of exploded artwork.
 const occasionSlugs=["for-her","for-him","boys","girls","birthday","baby-shower","wedding","engagement","anniversary","special-events"];
