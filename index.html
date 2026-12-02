@@ -37,6 +37,7 @@
 <meta name="twitter:image" content="https://www.nbake.in/assets/logo/nbake.png">
 <meta name="application-name" content="N BAKE">
 <style>#treats .meta .treat-explore{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#925962}#treats .meta .treat-enquire{margin-top:9px}</style>
+<link rel="stylesheet" href="css/flavours-runway.css?v=1">
 </head>
 <body>
 <header><a class="logo" href="#top" aria-label="N BAKE home"><img width="1024" height="280" alt="N BAKE — Making every celebration sweeter" src="assets/logo/nbake.png"></a>
@@ -54,24 +55,37 @@
 </div>
 
 <div class="nbake-rose-continuous">
-<section class="nb-rose" id="signature">
-  <div class="nb-wrap">
-    <div class="nb-left">
+<section class="nb-rose" id="signature" aria-labelledby="nbRunwayTitle">
+  <div class="nb-runway">
+    <div class="nb-runway-intro">
       <span class="nb-eyebrow">Signature flavours</span>
-      <h2 class="nb-title">Explore Our Flavours</h2>
-      <p class="nb-intro">Discover our signature cake flavours, one delicious layer at a time.</p>
-      <div class="nb-tabs" id="nbTabs" hidden></div>
-      <p class="nb-intro" style="margin-top:1.25rem"><strong>Every Layer. A Little Luxury.</strong><br>From delicate fruit flavours to indulgent chocolate creations, every cake celebrates balanced sweetness, rich textures and carefully crafted layers. Discover a little luxury in every bite.</p>
-      <div role="group" aria-label="Choose cake flavour" style="position:relative;z-index:5;display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;margin:24px 0 0;color:#925962">
-        <select id="nbPicker" aria-label="Select cake flavour" style="max-width:100%;min-height:44px;border:1px solid #b98089;border-radius:22px;background:transparent;color:inherit;padding:8px 14px;font:inherit"></select>
-        <button id="nbAdd" type="button" class="btn fill" style="border-radius:22px;min-height:44px;padding:8px 22px;cursor:pointer;font:inherit;background:linear-gradient(135deg,#b97a72,#8e4651);color:#fff;border:1px solid #a5655d">Order Now</button>
+      <h2 id="nbRunwayTitle" class="nb-title">Explore Our Flavours</h2>
+      <p>Discover our handcrafted cakes. Swipe or scroll sideways to explore, and select a cake for more details.</p>
+    </div>
+    <div class="nb-runway-stage" id="nbRunwayStage" aria-label="Cake flavour runway">
+      <div class="nb-runway-floor" aria-hidden="true"></div>
+      <div class="nb-runway-track" id="nbRunwayTrack"></div>
+      <button type="button" class="nb-runway-arrow prev" id="nbPrev" aria-label="Previous flavour">&#8249;</button>
+      <button type="button" class="nb-runway-arrow next" id="nbNext" aria-label="Next flavour">&#8250;</button>
+      <div class="nb-runway-detail" id="nbRunwayDetail" hidden role="region" aria-labelledby="nbDetailName">
+        <button type="button" id="nbDetailClose" class="nb-runway-close" aria-label="Close flavour details">&times;</button>
+        <span class="nb-eyebrow">Discover the flavour</span>
+        <h3 id="nbDetailName"></h3><p id="nbDetailNote"></p>
+        <a class="nb-runway-order" id="nbDetailOrder" target="_blank" rel="noopener noreferrer">Order Now</a>
       </div>
     </div>
-    <div class="nb-stage" id="nbStage" aria-live="polite"></div>
+    <div class="nb-runway-info">
+      <div class="nb-runway-copy" aria-live="polite" aria-atomic="true">
+        <h3 id="nbRunwayName"></h3><p id="nbRunwayNote"></p>
+      </div>
+      <div class="nb-runway-controls">
+        <select id="nbPicker" aria-label="Select cake flavour"></select>
+        <a class="nb-runway-order" id="nbAdd" target="_blank" rel="noopener noreferrer">Order Now</a>
+      </div>
+    </div>
   </div>
 </section>
-
-<script src="js/flavours.js?v=random-start-20261202"></script>
+<script src="js/flavours.js?v=runway-20261202"></script>
 <section id="occasions">
   <h2>A Cake for Every Occasion</h2>
   <p class="sub">Find the right cake by who it is for and what you are celebrating.</p>
