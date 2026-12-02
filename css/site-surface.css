@@ -12,3 +12,17 @@ body > header,.collection-topbar{background:radial-gradient(ellipse at 72% 55%,#
 main#top > .hero,main#top > .nbake-rose-continuous,main#top .nbake-rose,main#top #occasions,main#top #cakes,footer.nbake-partner-footer{background:transparent}
 main#top > .hero::after,main#top > .nbake-rose-continuous::before,main#top .nb-rose::before{display:none}
 @media(max-width:820px){html{background:var(--nbake-bakery-base)}body{background:transparent}}
+
+/* Seamless runway surfaces: one shared page backdrop, no individual panels. */
+main#top :is(#signature,#treats) :is(.nb-runway,.nb-bakery-stack,.nb-bakery-category,.nb-runway-stage,.nb-runway-track,.nb-runway-item,.nb-runway-item img){
+ background:transparent!important;box-shadow:none;
+}
+main#top :is(#signature,#treats) .nb-runway-stage{border:0;border-radius:0}
+main#top :is(#signature,#treats) .nb-runway-floor{background:none!important}
+main#top #treats .nb-bakery-category{border:0;padding-block:clamp(18px,3vh,34px);margin:0 auto}
+main#top #treats .nb-bakery-stack{gap:clamp(12px,2vh,24px)}
+main#top :is(#signature,#treats) .nb-runway{box-sizing:border-box}
+@media(max-width:820px){
+ main#top #treats .nb-bakery-category{padding-block:12px}
+ main#top #treats .nb-bakery-stack{gap:12px}
+}
