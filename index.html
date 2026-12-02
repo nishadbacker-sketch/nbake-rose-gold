@@ -38,6 +38,15 @@
 <meta name="application-name" content="N BAKE">
 <style>#treats .meta .treat-explore{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#925962}#treats .meta .treat-enquire{margin-top:9px}</style>
 <link rel="stylesheet" href="css/flavours-runway.css?v=3-mobile-fit">
+<style>
+#occasions .sub{margin-bottom:20px}
+#occasions .nb-occasion-picker{display:flex;flex-direction:column;gap:10px;max-width:100%;margin:0 0 30px}
+#occasions .nb-occasion-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:100%}
+#occasions .nb-occasion-row:first-child{grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px}
+#occasions .nb-occasion-row a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:9px 8px;border:1px solid #b98089;border-radius:24px;background:rgba(255,247,245,.48);color:#57252c;text-align:center;font-size:clamp(12px,1.3vw,16px);line-height:1.25;text-decoration:none;transition:background .2s,color .2s}
+#occasions .nb-occasion-row a:hover,#occasions .nb-occasion-row a:focus-visible{background:#925962;color:#fff;outline-offset:3px}
+@media(max-width:820px){#occasions .nb-occasion-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#occasions .nb-occasion-row:first-child{max-width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}#occasions .nb-occasion-row a{font-size:12px;padding:7px 4px;min-height:42px}#occasions .nb-occasion-picker{gap:8px;margin-bottom:22px}}
+</style>
 </head>
 <body>
 <header><a class="logo" href="#top" aria-label="N BAKE home"><img width="1024" height="280" alt="N BAKE — Making every celebration sweeter" src="assets/logo/nbake.png"></a>
@@ -90,6 +99,7 @@
 <section id="occasions">
   <h2>A Cake for Every Occasion</h2>
   <p class="sub">Find the right cake by who it is for and what you are celebrating.</p>
+  <div class="nb-occasion-picker" role="navigation" aria-label="Quick cake category selection"><div class="nb-occasion-row" role="group" aria-label="Choose who it is for"><a href="collection.html?occasion=for-her">For Her</a><a href="collection.html?occasion=for-him">For Him</a><a href="collection.html?occasion=boys">Boys</a><a href="collection.html?occasion=girls">Girls</a></div><div class="nb-occasion-row" role="group" aria-label="Choose an occasion"><a href="collection.html?occasion=birthday">Birthday</a><a href="collection.html?occasion=baby-shower">Baby Shower</a><a href="collection.html?occasion=wedding">Wedding</a><a href="collection.html?occasion=engagement">Engagement</a><a href="collection.html?occasion=anniversary">Anniversary</a><a href="collection.html?occasion=special-events">Special Events</a></div></div>
   <div class="grid cats" id="g-cats"></div>
 </section>
 </div>
