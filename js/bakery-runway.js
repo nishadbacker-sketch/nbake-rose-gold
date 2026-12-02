@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var desserts=TREATS.map(function(d,i){return {id:'treat-'+i,name:d.n,note:d.s,data:d,img:i===0?'assets/treats/brownies-blondies.png':null};});
+var desserts=TREATS.map(function(d,i){return {id:'treat-'+i,name:d.n,note:d.s,data:d,img:i===0?'assets/treats/packs/tray-hd-02.webp':null};});
 function initialFlavour() {
     var previous = null;
     try { previous = sessionStorage.getItem('nbake.initialTreat'); } catch(e) {}
