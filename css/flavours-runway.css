@@ -131,3 +131,6 @@
  #treats .nb-bakery-category .nb-flavour-tag h3{font-size:clamp(16px,4.5vw,22px)}
  #treats .nb-bakery-category .nb-runway-copy p{min-height:2.7em}
 }
+
+/* Seven bakery categories, with separate bowl and tray runways. */
+@media(min-width:821px){#treats .nb-bakery-jumps{grid-template-columns:repeat(7,minmax(0,1fr))}}
