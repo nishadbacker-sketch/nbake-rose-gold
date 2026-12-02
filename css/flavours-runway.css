@@ -97,3 +97,37 @@
  #treats .nb-runway-item[data-jump="1"]{transition:none}
  #treats .nb-treat-art{overflow:hidden}
 }
+
+/* Independent in-page bakery collections; no navigation away from the homepage. */
+#treats .nb-bakery-stack{width:100%;max-width:1440px;min-width:0;margin:0 auto;display:flex;flex-direction:column;gap:24px;padding:0 clamp(10px,4vw,58px)}
+#treats .nb-bakery-intro{margin-bottom:0}
+#treats .nb-bakery-jumps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:100%;padding:0;margin:0 auto;width:100%}
+#treats .nb-bakery-jumps a{display:flex;justify-content:center;align-items:center;text-align:center;min-width:0;min-height:44px;border:1px solid #b98089;border-radius:24px;padding:8px 6px;background:rgba(255,247,245,.65);color:#57252c;font-size:14px;line-height:1.2;text-decoration:none}
+#treats .nb-bakery-jumps a:hover{background:#925962;color:#fff}
+#treats .nb-bakery-category{padding:22px 0 28px;border-top:1px solid rgba(146,89,98,.25);scroll-margin-top:120px}
+#treats .nb-bakery-heading{font:600 clamp(30px,4vw,48px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+#treats .nb-bakery-category .nb-runway-stage{height:clamp(280px,48svh,420px)}
+#treats .nb-bakery-category .nb-runway-item{height:66%;width:clamp(150px,28%,320px)}
+#treats .nb-bakery-category .nb-runway-item img{object-fit:contain}
+#treats .nb-bakery-category .nb-runway-item[data-jump="1"]{transition:none}
+#treats .nb-bakery-category .nb-runway-item[data-off="1"]{pointer-events:none}
+#treats .nb-bakery-text-product{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:auto;width:86%;height:88%;padding:10px;border:1px solid #b98089;border-radius:16px;background:linear-gradient(145deg,#fff9f6,#f3d9d3);color:#57252c;text-align:center;overflow-wrap:anywhere;box-shadow:0 5px 12px #57252c12}
+#treats .nb-bakery-text-product small{text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+#treats .nb-bakery-text-product strong{font:600 clamp(20px,3vw,32px)/1.1 "Cormorant Garamond",Georgia,serif}
+#treats .nb-bakery-picker{min-height:44px;max-width:100%;min-width:0;border:1px solid #b98089;border-radius:24px;background:#fff7f5;color:#57252c;padding:8px 12px;font:inherit;text-overflow:ellipsis}
+#treats .nb-bakery-category .nb-flavour-tag{max-width:80%;width:max-content}
+#treats .nb-bakery-category .nb-flavour-tag h3{font-size:clamp(17px,2.2vw,25px);overflow-wrap:anywhere}
+@media(max-width:820px){
+ #treats .nb-bakery-stack{gap:14px;padding:0 10px}
+ #treats .nb-bakery-jumps{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #treats .nb-bakery-jumps a{font-size:12px;min-height:40px}
+ #treats .nb-bakery-category{padding:16px 0 22px;scroll-margin-top:125px}
+ #treats .nb-bakery-category .nb-runway-stage{height:clamp(220px,40svh,345px)}
+ #treats .nb-bakery-category .nb-runway-item{width:46%;height:62%}
+ #treats .nb-bakery-category .nb-runway-controls{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ #treats .nb-bakery-picker{font-size:12px;width:100%;padding:7px}
+ #treats .nb-bakery-category .nb-runway-order{font-size:12px;white-space:normal;text-align:center;padding:8px 10px;max-width:128px}
+ #treats .nb-bakery-text-product strong{font-size:clamp(17px,4vw,23px)}
+ #treats .nb-bakery-category .nb-flavour-tag h3{font-size:clamp(16px,4.5vw,22px)}
+ #treats .nb-bakery-category .nb-runway-copy p{min-height:2.7em}
+}
