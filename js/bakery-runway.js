@@ -38,7 +38,7 @@ var items=desserts.map(function(d,i){
    popsPhoto.onload=function(){el.replaceChildren(popsPhoto);};
    popsPhoto.src='assets/treats/cake-pops.webp?v=1';
  }
- var additionalPhoto={'Cake Sickle':'assets/treats/cake-sickle.webp','Donuts':'assets/treats/donuts.webp'}[d.name];
+ var additionalPhoto={'Cake Sickle':'assets/treats/cake-sickle.webp','Donuts':'assets/treats/donuts.webp','Cookies':'assets/treats/cookies.webp'}[d.name];
  if(additionalPhoto){
    var productPhoto=new Image();productPhoto.alt=d.name;productPhoto.decoding='async';
    productPhoto.onload=function(){el.replaceChildren(productPhoto);};
