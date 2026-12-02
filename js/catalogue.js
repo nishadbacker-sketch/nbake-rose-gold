@@ -7,19 +7,29 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Ignore swipes and scrolling, and never use viewport entry to open a product.
 function bindCakePreview(card,stage,set){
   const mobile=matchMedia("(hover: none) and (pointer: coarse)");
-  let opened=false,touchPreview=false;
-  const reset=()=>{if(opened){opened=false;set(false)}};
-  // Leaving the viewport always reassembles a touch-opened product; re-entry does not open it.
-  const visible=()=>{const r=stage.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth};
-  if('IntersectionObserver' in window){new IntersectionObserver(entries=>{for(const entry of entries)if((mobile.matches||touchPreview)&&(!entry.isIntersecting||entry.intersectionRatio<=0))reset()},{threshold:0}).observe(stage)}else{window.addEventListener('scroll',()=>{if((mobile.matches||touchPreview)&&!visible())reset()},{passive:true});window.addEventListener('resize',()=>{if((mobile.matches||touchPreview)&&!visible())reset()},{passive:true})}
-  card.addEventListener("pointerenter",e=>{if(!mobile.matches&&e.pointerType!=="touch")set(true)});
-  card.addEventListener("pointerleave",e=>{if(!mobile.matches&&e.pointerType!=="touch")set(false)});
-  card.addEventListener("focus",()=>{if(!mobile.matches)set(true)});
-  card.addEventListener("blur",()=>{if(!mobile.matches)set(false)});
+  let opened=false,timer=null,visible=false,eligible=false,manual=false;
+  const change=v=>{opened=v;set(v)};
+  const cancel=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
+  const reset=()=>{cancel();manual=false;change(false)};
+  const update=(inView,ratio)=>{
+    visible=inView;eligible=inView&&ratio>=.55;
+    if(!visible){reset();return}
+    if(!eligible){cancel();return}
+    if(!manual&&!opened&&timer===null){
+      timer=setTimeout(()=>{timer=null;if(visible&&eligible&&!manual&&!document.hidden)change(true)},1500);
+    }
+  };
+  const measure=()=>{const r=stage.getBoundingClientRect();const area=Math.max(0,Math.min(r.bottom,window.innerHeight)-Math.max(r.top,0))*Math.max(0,Math.min(r.right,window.innerWidth)-Math.max(r.left,0));update(area>0,area/(r.width*r.height||1))};
+  if('IntersectionObserver' in window){new IntersectionObserver(entries=>{for(const entry of entries)update(entry.isIntersecting&&entry.intersectionRatio>0,entry.intersectionRatio)},{threshold:[0,.55]}).observe(stage)}else{window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',measure,{passive:true});measure()}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel()}else{measure()}});
+  card.addEventListener("pointerenter",e=>{if(!mobile.matches&&e.pointerType!=="touch"){cancel();change(true)}});
+  card.addEventListener("pointerleave",e=>{if(!mobile.matches&&e.pointerType!=="touch"){change(false);if(visible)update(visible,eligible?1:0)}});
+  card.addEventListener("focus",()=>{if(!mobile.matches){cancel();change(true)}});
+  card.addEventListener("blur",()=>{if(!mobile.matches){change(false);if(visible)update(visible,eligible?1:0)}});
   stage.addEventListener("click",e=>{
     if(!mobile.matches && e.pointerType!=="touch")return;
     e.preventDefault();e.stopPropagation();
-    touchPreview=true;opened=!opened;set(opened);
+    manual=true;cancel();change(!opened);
   });
 }
 
