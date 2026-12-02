@@ -102,7 +102,7 @@ function cards(id,list,o){
   const host=document.getElementById(id);
   list.forEach(d=>{
     const a=document.createElement("a");a.className="card";const isTreat=id==="g-treats";a.href=isTreat?"https://wa.me/917736342282?text="+encodeURIComponent("Hello N BAKE, I would like to enquire about "+d.n+"."):URL_;const isBrownies=isTreat&&d.n==="Brownies & Blondies";if(isBrownies){a.href="brownies-blondies.html";a.setAttribute("aria-label","Explore Brownies & Blondies packs")}else{a.setAttribute("aria-label",isTreat?"Enquire about "+d.n:d.n);if(isTreat){a.target="_blank";a.rel="noopener noreferrer"}}
-    a.innerHTML=`<div class="stage"></div><div class="meta"><h3>${d.n}</h3>${d.s?`<span>${d.s}</span>`:""}${isTreat?`<span class="treat-enquire">${isBrownies?"Explore Collection":"Enquire on WhatsApp"}</span>`:""}</div>`;
+    a.innerHTML=`<div class="stage"></div><div class="meta"><h3>${d.n}</h3>${d.s?`<span>${d.s}</span>`:""}${isTreat?`<span class="treat-enquire">Click to Explore More${isBrownies?"":" · WhatsApp"}</span>`:""}</div>`;
     host.append(a);
     if(isTreat&&d.n==="Brownies & Blondies"){
       const stage=a.querySelector(".stage");
