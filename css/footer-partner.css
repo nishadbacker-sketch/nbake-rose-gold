@@ -8,3 +8,10 @@
 .nbake-footer-partner img{display:block;width:86px;height:auto;object-fit:contain}
 .nbake-partner-footer .footer-social{margin:0}
 @media(max-width:700px){.nbake-partner-footer{grid-template-columns:1fr;gap:14px}.nbake-footer-left,.nbake-footer-right{justify-self:center;text-align:center}}
+
+/* Consistent social icons on every public N BAKE footer. */
+.nbake-partner-footer .footer-social{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;flex-wrap:wrap}
+.nbake-partner-footer .footer-social a{display:grid;place-items:center;width:42px;height:42px;border:1px solid #b98089;border-radius:50%;color:#925962;text-decoration:none;background:transparent}
+.nbake-partner-footer .footer-social a:hover{background:#ead4ce}
+.nbake-partner-footer .footer-social a:focus-visible{outline:2px solid #925962;outline-offset:3px}
+.nbake-partner-footer .footer-social svg{width:23px;height:23px;display:block;flex-shrink:0}
