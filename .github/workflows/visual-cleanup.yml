@@ -1,0 +1,23 @@
+name: Visual duplicate cleanup
+on:
+  push:
+    paths:
+      - 'scripts/visual-cleanup.py'
+      - '.github/workflows/visual-cleanup.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow imagehash numpy scikit-image
+      - run: python scripts/visual-cleanup.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collection.html assets/original-catalogue/occasions/visual-cleanup-report.json
+          git diff --cached --quiet || git commit -m "Remove visually repeated designs and archive non-original alternatives"
+          git pull --rebase origin main
+          git push origin HEAD:main
