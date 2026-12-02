@@ -2,21 +2,32 @@ name: Standardize cake photo backgrounds
 on:
   push:
     paths:
-      - 'scripts/standardize-cake-photos.py'
       - '.github/workflows/standardize-cake-photos.yml'
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: nbake-white-photo-publish
+  cancel-in-progress: false
 jobs:
   standardize:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: pip install pillow numpy scipy
-      - run: python scripts/standardize-cake-photos.py
-      - run: |
+      - name: Generate and publish against latest main, retry on concurrent edits
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add collection.html assets/collections/ assets/original-catalogue/occasions/white-background-report.json
-          git diff --cached --quiet || git commit -m "Publish standardized white-background cake photographs"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/standardize-cake-photos.py
+            git add collection.html assets/collections/ assets/original-catalogue/occasions/white-background-report.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish white-background cake photographs against current catalogue"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
