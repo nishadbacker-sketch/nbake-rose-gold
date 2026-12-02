@@ -131,3 +131,10 @@
  #treats .nb-bakery-category .nb-flavour-tag h3{font-size:clamp(16px,4.5vw,22px)}
  #treats .nb-bakery-category .nb-runway-copy p{min-height:2.7em}
 }
+
+/* Mobile: category chooser swaps a single runway in place. Desktop and no-JS fallback stay stacked. */
+@media(max-width:820px){
+ #treats.nb-bakery-mobile-ready .nb-bakery-category[data-active="0"]{display:none}
+ #treats.nb-bakery-mobile-ready .nb-bakery-jumps a[aria-current="true"]{background:#925962;color:#fff;border-color:#925962;font-weight:600}
+ #treats.nb-bakery-mobile-ready .nb-bakery-category[data-active="1"]{display:flex}
+}
