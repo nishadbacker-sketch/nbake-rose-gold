@@ -24,7 +24,7 @@ function url(i){return collectionPages[desserts[i].name];}
 function action(el,i){el.href=url(i);el.textContent='Explore Collection';el.removeAttribute('target');}
 track.classList.add('is-initial');
 var items=desserts.map(function(d,i){
- var el=document.createElement('button');el.type='button';el.className='nb-runway-item';el.setAttribute('aria-label','Explore '+d.name);
+ var el=document.createElement('button');el.type='button';el.className='nb-runway-item';if(d.name==='Cookies')el.classList.add('nb-cookie-item');el.setAttribute('aria-label','Explore '+d.name);
  if(d.img){var img=new Image();img.alt=d.name;img.decoding='async';img.src=d.img;el.append(img);el.bakeryImage=img;}
  else{var art=document.createElement('div');art.className='nb-treat-art';art.setAttribute('aria-hidden','true');el.append(art);el.bakeryAnimation=build(art,d.data,{W:120,k:1.05,g:15,cx:"50%",lab:0,runway:true});}
  // Use the supplied Cupcakes photo when its local asset is available; keep the existing art as fallback.
@@ -51,8 +51,17 @@ var items=desserts.map(function(d,i){
 });
 function render(){
  var W=items[0].offsetWidth||200;var artScale=Math.max(.55,Math.min(1.65,W/145,stage.clientHeight/220));stage.style.setProperty('--nb-treat-scale',artScale);
- items.forEach(function(el,i){var d=distance(i),a=Math.abs(d),side=Math.sign(d),off=a>(phone.matches?2:3),step=phone.matches?.72:.98;
+ var mobile=phone.matches, gap=Math.max(16,stage.clientWidth*.04);
+ function mobileScale(a){return a===0?1:a===1?.72:a===2?.50:.36;}
+ items.forEach(function(el,i){var d=distance(i),a=Math.abs(d),side=Math.sign(d),off=a>(mobile?2:3),step=.98;
   var x=side*Math.pow(a,.86)*W*step,lift=Math.min(a,3)*W*.075,scale=1-Math.min(a,3)*.17;
+  if(mobile){
+    scale=mobileScale(a);var offset=0;
+    for(var n=1;n<=a;n++)offset+=W*(mobileScale(n-1)+mobileScale(n))/2+gap;
+    x=side*offset;
+    el.dataset.jump=el.dataset.distance!==undefined&&Math.abs(d-Number(el.dataset.distance))>1?'1':'0';
+  }else{el.dataset.jump='0';}
+  el.dataset.distance=String(d);
   if(opened&&a===0){x=phone.matches?0:-Math.min(stage.clientWidth*.18,220);scale=1.05;}
   el.style.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),'+(-lift).toFixed(1)+'px,0) scale('+scale.toFixed(3)+')';
   el.style.filter=a===0?'none':'blur('+Math.min(a,2.6)*1.7+'px)';

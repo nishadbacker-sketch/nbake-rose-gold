@@ -88,3 +88,12 @@
 #treats .nb-runway-stage.nb-detail-open .nb-treat-art .rig{scale:calc(var(--nb-treat-scale,1) * .8)}
 #treats .nb-runway-stage.nb-detail-open .nb-runway-item img{object-fit:contain}
 @media(max-width:820px){#treats .nb-runway-stage.nb-detail-open .nb-runway-detail{max-height:60%}#treats #nbTreatAdd{white-space:normal;text-align:center;line-height:1.2;max-width:140px}}
+
+/* Mobile bakery runway only: separate wide product silhouettes and circular wraps. */
+@media(max-width:820px){
+ #treats .nb-runway-item{width:46%;height:62%;bottom:9%}
+ #treats .nb-runway-item img{max-width:100%;filter:drop-shadow(0 6px 3px rgba(87,37,44,.14))}
+ #treats .nb-cookie-item img{width:88%;margin-inline:auto}
+ #treats .nb-runway-item[data-jump="1"]{transition:none}
+ #treats .nb-treat-art{overflow:hidden}
+}
