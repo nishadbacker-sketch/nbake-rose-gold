@@ -31,7 +31,7 @@ var items=desserts.map(function(d,i){
  if(d.name==='Cupcakes'){
    var cupcakePhoto=new Image();cupcakePhoto.alt='N BAKE Cupcakes';cupcakePhoto.decoding='async';
    cupcakePhoto.onload=function(){el.replaceChildren(cupcakePhoto);};
-   cupcakePhoto.src='assets/treats/cupcakes.png';
+   cupcakePhoto.src='assets/treats/cupcakes.webp';
  }
  track.append(el);
  el.addEventListener('click',function(){if(Date.now()-lastSwipe<350)return;window.location.assign(url(i));});
