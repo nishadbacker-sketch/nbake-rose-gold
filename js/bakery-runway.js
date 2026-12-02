@@ -27,7 +27,7 @@ var items=desserts.map(function(d,i){
  if(d.img){var img=new Image();img.alt=d.name;img.decoding='async';img.src=d.img;el.append(img);el.bakeryImage=img;}
  else{var art=document.createElement('div');art.className='nb-treat-art';art.setAttribute('aria-hidden','true');el.append(art);el.bakeryAnimation=build(art,d.data,{W:120,k:1.05,g:15,cx:"50%",lab:0,runway:true});}
  track.append(el);
- el.addEventListener('click',function(){if(Date.now()-lastSwipe<350)return;if(d.name==='Brownies & Blondies'){window.location.assign('brownies-blondies.html');return;}if(i===cur)openDetail();else go(i,true);});
+ el.addEventListener('click',function(){if(Date.now()-lastSwipe<350)return;if(d.name==='Brownies & Blondies'){window.location.assign('brownies-blondies.html');return;}window.open(whatsapp(i),'_blank','noopener,noreferrer');});
  picker.add(new Option(d.name,String(i)));
  return el;
 });
