@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/standardize-cake-photos.yml'
+      - 'scripts/standardize-cake-photos.py'
   workflow_dispatch:
 permissions:
   contents: write

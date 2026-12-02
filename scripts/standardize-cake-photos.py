@@ -8,7 +8,8 @@ a=s.index("const data=")+11;b=s.index(";const key=",a)
 d=json.loads(s[a:b])
 report={}
 for k,v in d.items():
-    sources=v["images"][:]
+    sources=v.get("preWhiteBackgroundImages",v["images"])[:]
+    if len(sources)!=len(v["images"]): raise ValueError("Catalogue changed: "+k)
     v["preWhiteBackgroundImages"]=sources
     output=[]
     for i,path in enumerate(sources):
@@ -38,10 +39,11 @@ for k,v in d.items():
             else:
                 # Existing white studio images: preserve the photograph and shadow.
                 method="existing light background"
-        im.thumbnail((880,880),Image.Resampling.LANCZOS)
+        scale=min(880/im.width,880/im.height)
+        im=im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))),Image.Resampling.LANCZOS)
         canvas=Image.new("RGB",(1000,1000),"white")
         canvas.paste(im,((1000-im.width)//2,(1000-im.height)//2),im)
-        dest=pathlib.Path("assets/collections")/k/f"white-{i+1:02}.webp"
+        dest=pathlib.Path("assets/collections")/k/f"white-v2-{i+1:02}.webp"
         dest.parent.mkdir(parents=True,exist_ok=True)
         canvas.save(dest,"WEBP",lossless=True,method=6)
         output.append(dest.as_posix())
