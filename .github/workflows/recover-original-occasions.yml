@@ -1,0 +1,39 @@
+name: Recover original occasion catalogue
+on:
+  push:
+    paths:
+      - '.github/workflows/recover-original-occasions.yml'
+      - 'scripts/recover-original-occasions.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: original-occasion-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image comparison tools
+        run: |
+          python -m pip install pillow imagehash playwright
+          python -m playwright install --with-deps chromium
+      - name: Archive and compare original occasion photos
+        run: python scripts/recover-original-occasions.py
+      - name: Preserve recovered originals and comparison report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collection.html assets/original-catalogue/occasions/ assets/collections/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive original occasion photos and recover missing designs"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Save recovery report
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-occasion-recovery-report
+          path: assets/original-catalogue/occasions/recovery-report.json
