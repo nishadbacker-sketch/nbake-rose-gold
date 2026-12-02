@@ -1,0 +1,1163 @@
+{
+  "assets/collections/for-her/white-01.webp": {
+    "source": "assets/collections/for-her/recovered-original-01.webp",
+    "name": "Watermelon Delight",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-02.webp": {
+    "source": "assets/collections/for-her/recovered-original-02.webp",
+    "name": "Pink Ombre Ruffles",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-03.webp": {
+    "source": "assets/collections/for-her/recovered-original-03.webp",
+    "name": "Pastel Ribbon Dream",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-04.webp": {
+    "source": "assets/collections/for-her/recovered-original-04.webp",
+    "name": "Cascade of Hearts",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-05.webp": {
+    "source": "assets/collections/for-her/recovered-original-05.webp",
+    "name": "Rainbow Candy Hearts",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-06.webp": {
+    "source": "assets/collections/for-her/recovered-original-06.webp",
+    "name": "Sunshine Floral Heart",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-07.webp": {
+    "source": "assets/collections/for-her/recovered-original-07.webp",
+    "name": "Pink Pansy Heart",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-08.webp": {
+    "source": "assets/collections/for-her/recovered-original-08.webp",
+    "name": "Strawberry Heart",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-09.webp": {
+    "source": "assets/collections/for-her/recovered-original-09.webp",
+    "name": "Confetti Pink Heart",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-10.webp": {
+    "source": "assets/collections/for-her/recovered-original-10.webp",
+    "name": "Rainbow Sunshine Heart",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-11.webp": {
+    "source": "assets/collections/for-her/recovered-original-11.webp",
+    "name": "I Love You Heart",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-12.webp": {
+    "source": "assets/collections/for-her/recovered-original-12.webp",
+    "name": "Golden Pastel Blossom",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-13.webp": {
+    "source": "assets/collections/for-her/recovered-original-13.webp",
+    "name": "Crimson Heart Romance",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-14.webp": {
+    "source": "assets/collections/for-her/recovered-original-14.webp",
+    "name": "Royal Rose Birthday",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-15.webp": {
+    "source": "assets/collections/for-her/recovered-original-15.webp",
+    "name": "Teal Rose \u2013 My Lovely Wife",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-16.webp": {
+    "source": "assets/collections/for-her/recovered-original-16.webp",
+    "name": "Pink Floral Elegance",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-her/white-17.webp": {
+    "source": "assets/collections/for-her/recovered-original-17.webp",
+    "name": "Anniversary Heart Royale",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-him/white-01.webp": {
+    "source": "assets/collections/for-him/recovered-original-01.webp",
+    "name": "Golden Chocolate Truffle",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-him/white-02.webp": {
+    "source": "assets/collections/for-him/recovered-original-02.webp",
+    "name": "Royal Navy & Gold",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-him/white-03.webp": {
+    "source": "assets/collections/for-him/recovered-original-03.webp",
+    "name": "Daddy's Chocolate Drip",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-him/white-04.webp": {
+    "source": "assets/collections/for-him/recovered-original-04.webp",
+    "name": "Blue Gaming Brother",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-him/white-05.webp": {
+    "source": "assets/collections/for-him/recovered-original-05.webp",
+    "name": "Berry Chocolate Husband",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/for-him/white-06.webp": {
+    "source": "assets/collections/for-him/recovered-original-06.webp",
+    "name": "Brother's Chocolate Cookie Royale",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-01.webp": {
+    "source": "assets/collections/boys/recovered-original-01.webp",
+    "name": "Red Lightning Racer",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-02.webp": {
+    "source": "assets/collections/boys/recovered-original-02.webp",
+    "name": "Colourful First Birthday Cars",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-03.webp": {
+    "source": "assets/collections/boys/recovered-original-03.webp",
+    "name": "Blue Checkered Raceway",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-04.webp": {
+    "source": "assets/collections/boys/recovered-original-04.webp",
+    "name": "Little Excavator",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-05.webp": {
+    "source": "assets/collections/boys/recovered-original-05.webp",
+    "name": "Two-Tier Racing Cars",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-06.webp": {
+    "source": "assets/collections/boys/recovered-original-06.webp",
+    "name": "Little Red Car",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-07.webp": {
+    "source": "assets/collections/boys/recovered-original-07.webp",
+    "name": "Superhero Crossover",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-08.webp": {
+    "source": "assets/collections/boys/recovered-original-08.webp",
+    "name": "Iron Hero Gold",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-09.webp": {
+    "source": "assets/collections/boys/recovered-original-09.webp",
+    "name": "Captain Shield Party",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-10.webp": {
+    "source": "assets/collections/boys/recovered-original-10.webp",
+    "name": "Stars and Stripes Shield",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-11.webp": {
+    "source": "assets/collections/boys/recovered-original-11.webp",
+    "name": "Midnight Spider Web",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-12.webp": {
+    "source": "assets/collections/boys/recovered-original-12.webp",
+    "name": "Red and Blue Spider Hero",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-13.webp": {
+    "source": "assets/collections/boys/recovered-original-13.webp",
+    "name": "Brick Wall Spider Hero",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/boys/white-14.webp": {
+    "source": "assets/collections/boys/recovered-original-14.webp",
+    "name": "Spider Power Pop",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-01.webp": {
+    "source": "assets/collections/girls/original-01.webp",
+    "name": "Lavender Pastel Unicorn",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-02.webp": {
+    "source": "assets/collections/girls/original-02.webp",
+    "name": "Balloon Cascade Unicorn",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-03.webp": {
+    "source": "assets/collections/girls/original-03.webp",
+    "name": "Rainbow Ruffle Unicorn",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-04.webp": {
+    "source": "assets/collections/girls/original-04.webp",
+    "name": "Pink Ombre Drip Unicorn",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-05.webp": {
+    "source": "assets/collections/girls/original-05.webp",
+    "name": "Ocean Mermaid Unicorn",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-06.webp": {
+    "source": "assets/collections/girls/original-06.webp",
+    "name": "Pink Gold Star Unicorn",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-07.webp": {
+    "source": "assets/collections/girls/original-07.webp",
+    "name": "Lavender Rosette Barbie",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-08.webp": {
+    "source": "assets/collections/girls/original-08.webp",
+    "name": "Rainbow Rose Barbie",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-09.webp": {
+    "source": "assets/collections/girls/original-09.webp",
+    "name": "Crimson Ruffle Barbie",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-10.webp": {
+    "source": "assets/collections/girls/original-10.webp",
+    "name": "Coral Gold Barbie",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-11.webp": {
+    "source": "assets/collections/girls/original-11.webp",
+    "name": "Golden Belle",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-12.webp": {
+    "source": "assets/collections/girls/original-12.webp",
+    "name": "Pink Rose Gown Barbie",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-13.webp": {
+    "source": "assets/collections/girls/original-13.webp",
+    "name": "Pastel Butterfly Bloom",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-14.webp": {
+    "source": "assets/collections/girls/original-14.webp",
+    "name": "Pink Gold Butterfly",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-15.webp": {
+    "source": "assets/collections/girls/original-15.webp",
+    "name": "Fairy Butterfly Garden",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-16.webp": {
+    "source": "assets/collections/girls/original-16.webp",
+    "name": "Lavender Butterfly Heart",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-17.webp": {
+    "source": "assets/collections/girls/original-17.webp",
+    "name": "Lavender Snow Princess",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-18.webp": {
+    "source": "assets/collections/girls/original-18.webp",
+    "name": "Ice Palace Staircase",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-19.webp": {
+    "source": "assets/collections/girls/original-19.webp",
+    "name": "Blue Snowflake Princess",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-20.webp": {
+    "source": "assets/collections/girls/original-20.webp",
+    "name": "Ice Blue Gown Princess",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-21.webp": {
+    "source": "assets/collections/girls/original-21.webp",
+    "name": "Pastel Candy Swirl",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-22.webp": {
+    "source": "assets/collections/girls/original-22.webp",
+    "name": "Rainbow Palette Birthday",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-23.webp": {
+    "source": "assets/collections/girls/original-23.webp",
+    "name": "Pink Doughnut Delight",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/girls/white-24.webp": {
+    "source": "assets/collections/girls/original-24.webp",
+    "name": "Rainbow Ice Cream Fantasy",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-01.webp": {
+    "source": "assets/collections/birthday/recovered-original-01.webp",
+    "name": "Chocolate Truffle Drip",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-02.webp": {
+    "source": "assets/collections/birthday/recovered-original-02.webp",
+    "name": "Rainbow Confetti Cream",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-03.webp": {
+    "source": "assets/collections/birthday/recovered-original-03.webp",
+    "name": "Red Velvet Birthday Crown",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-04.webp": {
+    "source": "assets/collections/birthday/recovered-original-04.webp",
+    "name": "Fruit Wreath Celebration",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-05.webp": {
+    "source": "assets/collections/birthday/recovered-original-05.webp",
+    "name": "Cookies and Cream Birthday",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-06.webp": {
+    "source": "assets/collections/birthday/recovered-original-06.webp",
+    "name": "Chocolate Candle Celebration",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-07.webp": {
+    "source": "assets/collections/birthday/recovered-original-07.webp",
+    "name": "Blue Berry Brushstroke",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-08.webp": {
+    "source": "assets/collections/birthday/recovered-original-08.webp",
+    "name": "Pink Rose Gold Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-09.webp": {
+    "source": "assets/collections/birthday/recovered-original-09.webp",
+    "name": "Burgundy Ombre Butterfly",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-10.webp": {
+    "source": "assets/collections/birthday/recovered-original-10.webp",
+    "name": "Lavender Butterfly Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-11.webp": {
+    "source": "assets/collections/birthday/recovered-original-11.webp",
+    "name": "Pink Rose Bouquet Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-12.webp": {
+    "source": "assets/collections/birthday/recovered-original-12.webp",
+    "name": "Crimson Hearts Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-13.webp": {
+    "source": "assets/collections/birthday/recovered-original-13.webp",
+    "name": "Strawberry Chocolate Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-14.webp": {
+    "source": "assets/collections/birthday/recovered-original-14.webp",
+    "name": "Red Rose Velvet Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-15.webp": {
+    "source": "assets/collections/birthday/recovered-original-15.webp",
+    "name": "Fruit and Pistachio Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-16.webp": {
+    "source": "assets/collections/birthday/recovered-original-16.webp",
+    "name": "Mango Almond Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-17.webp": {
+    "source": "assets/collections/birthday/recovered-original-17.webp",
+    "name": "Oreo Crumble Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-18.webp": {
+    "source": "assets/collections/birthday/recovered-original-18.webp",
+    "name": "Golden Chocolate Square",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-19.webp": {
+    "source": "assets/collections/birthday/recovered-original-19.webp",
+    "name": "Chocolate Cherry Ribbon Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-20.webp": {
+    "source": "assets/collections/birthday/recovered-original-20.webp",
+    "name": "Lavender Blueberry Ribbon Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-21.webp": {
+    "source": "assets/collections/birthday/recovered-original-21.webp",
+    "name": "Pink Bow Ribbon Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-22.webp": {
+    "source": "assets/collections/birthday/recovered-original-22.webp",
+    "name": "Fruit Ribbon Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-23.webp": {
+    "source": "assets/collections/birthday/recovered-original-23.webp",
+    "name": "Cookie Ribbon Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-24.webp": {
+    "source": "assets/collections/birthday/recovered-original-24.webp",
+    "name": "Mango Ribbon Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/birthday/white-25.webp": {
+    "source": "assets/Occasion-original/birthday.png",
+    "name": "Blue Gold Birthday Royale",
+    "method": "alpha composite",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/baby-shower/white-01.webp": {
+    "source": "assets/collections/baby-shower/recovered-original-01.webp",
+    "name": "Sweet Baby Pastel Collection",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/baby-shower/white-02.webp": {
+    "source": "assets/collections/baby-shower/recovered-original-02.webp",
+    "name": "Little One Baby Shower Collection",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/baby-shower/white-03.webp": {
+    "source": "assets/Occasion-original/baby-shower.png",
+    "name": "Baby on the Way",
+    "method": "alpha composite",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/wedding/white-01.webp": {
+    "source": "assets/collections/wedding/pearl-elegance.webp",
+    "name": "Blush Pearl Bow",
+    "method": "existing light background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/wedding/white-02.webp": {
+    "source": "assets/collections/wedding/silk-ruffles.webp",
+    "name": "Peach Silk Petals",
+    "method": "existing light background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/wedding/white-03.webp": {
+    "source": "assets/collections/wedding/golden-muse.webp",
+    "name": "Golden Magnolia",
+    "method": "existing light background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/wedding/white-04.webp": {
+    "source": "assets/collections/wedding/orchid-grace.webp",
+    "name": "Pink Orchid Grace",
+    "method": "existing light background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/wedding/white-05.webp": {
+    "source": "assets/collections/wedding/watercolour-garden.webp",
+    "name": "Peony Watercolour",
+    "method": "existing light background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/wedding/white-06.webp": {
+    "source": "assets/collections/wedding/ivory-couture.webp",
+    "name": "Ivory Satin Bow",
+    "method": "existing light background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/wedding/white-07.webp": {
+    "source": "assets/Occasion-original/wedding.png",
+    "name": "Peach Rose Two-Tier Vows",
+    "method": "alpha composite",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-01.webp": {
+    "source": "assets/collections/engagement/recovered-original-01.webp",
+    "name": "Rose Cascade Diamond",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-02.webp": {
+    "source": "assets/collections/engagement/recovered-original-02.webp",
+    "name": "Golden Geometric Rings",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-03.webp": {
+    "source": "assets/collections/engagement/recovered-original-03.webp",
+    "name": "Pink Petal Engagement",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-04.webp": {
+    "source": "assets/collections/engagement/recovered-original-04.webp",
+    "name": "Mint Proposal Tiers",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-05.webp": {
+    "source": "assets/collections/engagement/recovered-original-05.webp",
+    "name": "Blue Marble Diamond",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-06.webp": {
+    "source": "assets/collections/engagement/recovered-original-06.webp",
+    "name": "Red Rose Golden Hearts",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-07.webp": {
+    "source": "assets/collections/engagement/recovered-original-07.webp",
+    "name": "Coral Ruffle Couple",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-08.webp": {
+    "source": "assets/collections/engagement/recovered-original-08.webp",
+    "name": "Pink Brushstroke Hearts",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-09.webp": {
+    "source": "assets/collections/engagement/recovered-original-09.webp",
+    "name": "Sage Botanical Hearts",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-10.webp": {
+    "source": "assets/collections/engagement/recovered-original-10.webp",
+    "name": "Ivory Petal Rings",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-11.webp": {
+    "source": "assets/collections/engagement/recovered-original-11.webp",
+    "name": "Lavender Diamond Engagement",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-12.webp": {
+    "source": "assets/collections/engagement/recovered-original-12.webp",
+    "name": "Sage Wave Proposal",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-13.webp": {
+    "source": "assets/collections/engagement/recovered-original-13.webp",
+    "name": "Red Rose Engagement Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-14.webp": {
+    "source": "assets/collections/engagement/recovered-original-14.webp",
+    "name": "Pink Rose Engagement Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-15.webp": {
+    "source": "assets/collections/engagement/recovered-original-15.webp",
+    "name": "Chocolate Diamond Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-16.webp": {
+    "source": "assets/collections/engagement/recovered-original-16.webp",
+    "name": "Lavender Rose Engagement Sheet",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/engagement/white-17.webp": {
+    "source": "assets/Occasion-original/engagement.png",
+    "name": "Rose Ring Box Proposal",
+    "method": "alpha composite",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-01.webp": {
+    "source": "assets/collections/anniversary/recovered-original-01.webp",
+    "name": "Purple Rose Golden Heart",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-02.webp": {
+    "source": "assets/collections/anniversary/recovered-original-02.webp",
+    "name": "Pink Rose Anniversary",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-03.webp": {
+    "source": "assets/collections/anniversary/recovered-original-03.webp",
+    "name": "Red and Ivory Rose Romance",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-04.webp": {
+    "source": "assets/collections/anniversary/recovered-original-04.webp",
+    "name": "Lavender Gold Anniversary",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-05.webp": {
+    "source": "assets/collections/anniversary/recovered-original-05.webp",
+    "name": "Pink Ivory Double Hearts",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-06.webp": {
+    "source": "assets/collections/anniversary/recovered-original-06.webp",
+    "name": "Ivory Couple's Roses",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-07.webp": {
+    "source": "assets/collections/anniversary/recovered-original-07.webp",
+    "name": "Lilac Rose Two-Tier",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-08.webp": {
+    "source": "assets/collections/anniversary/recovered-original-08.webp",
+    "name": "Pink Marble Hearts",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/anniversary/white-09.webp": {
+    "source": "assets/Occasion-original/anniversary.png",
+    "name": "Copper Heart Anniversary",
+    "method": "alpha composite",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/special-events/white-01.webp": {
+    "source": "assets/collections/special-events/recovered-original-01.webp",
+    "name": "Golden Crescent Eid",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/special-events/white-02.webp": {
+    "source": "assets/collections/special-events/recovered-original-02.webp",
+    "name": "Chocolate Eid Delight",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/special-events/white-03.webp": {
+    "source": "assets/collections/special-events/recovered-original-03.webp",
+    "name": "Ivory Mosque Crescent",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/special-events/white-04.webp": {
+    "source": "assets/collections/special-events/recovered-original-04.webp",
+    "name": "Red Velvet Eid",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/special-events/white-05.webp": {
+    "source": "assets/collections/special-events/recovered-original-05.webp",
+    "name": "Pistachio Crescent Eid",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/special-events/white-06.webp": {
+    "source": "assets/collections/special-events/recovered-original-06.webp",
+    "name": "Lantern and Pistachio Eid",
+    "method": "edge-connected dark background",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "assets/collections/special-events/white-07.webp": {
+    "source": "assets/Occasion-original/special-events.png",
+    "name": "Gold Crescent Royale",
+    "method": "alpha composite",
+    "size": [
+      1000,
+      1000
+    ]
+  }
+}
