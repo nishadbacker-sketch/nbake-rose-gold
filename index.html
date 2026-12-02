@@ -37,7 +37,7 @@
 <meta name="twitter:image" content="https://www.nbake.in/assets/logo/nbake.png">
 <meta name="application-name" content="N BAKE">
 <style>#treats .meta .treat-explore{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#925962}#treats .meta .treat-enquire{margin-top:9px}</style>
-<link rel="stylesheet" href="css/flavours-runway.css?v=3-mobile-fit">
+<link rel="stylesheet" href="css/flavours-runway.css?v=4-bakery-runway">
 <style>
 #occasions .sub{margin-bottom:20px}
 #occasions .nb-occasion-picker{display:flex;flex-direction:column;gap:10px;max-width:100%;margin:0 0 30px}
@@ -104,10 +104,36 @@
 </section>
 </div>
 
-<section id="treats">
-  <h2>More from the Bakery</h2>
-  <p class="sub">Discover our handcrafted treats, from indulgent brownies and delightful cupcakes to cookies and homemade cakes. Explore the layers and tap your favourite to enquire.</p>
-  <div class="grid" id="g-treats"></div>
+<section class="nb-rose" id="treats" aria-labelledby="nbTreatRunwayTitle">
+  <div class="nb-runway">
+    <div class="nb-runway-intro">
+      <span class="nb-eyebrow">Handcrafted bakery treats</span>
+      <h2 id="nbTreatRunwayTitle" class="nb-title">More from the Bakery</h2>
+      <p>Discover our handcrafted bakery treats. Swipe or scroll sideways to explore, and select a treat for more details.</p>
+    </div>
+    <div class="nb-runway-stage" id="nbTreatRunwayStage" aria-label="Bakery treat runway">
+      <div class="nb-runway-floor" aria-hidden="true"></div>
+      <div class="nb-runway-track" id="nbTreatRunwayTrack"></div>
+      <div class="nb-flavour-tag" id="nbTreatFlavourTag" aria-live="polite" aria-atomic="true"><span class="nb-flavour-ribbon">Premium</span><h3 id="nbTreatRunwayName"></h3><span class="nb-flavour-connector" aria-hidden="true"></span></div>
+      <button type="button" class="nb-runway-arrow prev" id="nbTreatPrev" aria-label="Previous treat">&#8249;</button>
+      <button type="button" class="nb-runway-arrow next" id="nbTreatNext" aria-label="Next treat">&#8250;</button>
+      <div class="nb-runway-detail" id="nbTreatRunwayDetail" hidden role="region" aria-labelledby="nbTreatDetailName">
+        <button type="button" id="nbTreatDetailClose" class="nb-runway-close" aria-label="Close treat details">&times;</button>
+        <span class="nb-eyebrow">Discover the treat</span>
+        <h3 id="nbTreatDetailName"></h3><p id="nbTreatDetailNote"></p>
+        <div class="nb-treat-actions"><a class="nb-runway-order" id="nbTreatDetailOrder" target="_blank" rel="noopener noreferrer">Order Now</a><a id="nbTreatWhatsApp" class="nb-treat-enquire" target="_blank" rel="noopener noreferrer" hidden>Enquire on WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="nb-runway-info">
+      <div class="nb-runway-copy" aria-live="polite" aria-atomic="true">
+        <p id="nbTreatRunwayNote"></p>
+      </div>
+      <div class="nb-runway-controls">
+        <select id="nbTreatPicker" aria-label="Select bakery treat"></select>
+        <a class="nb-runway-order" id="nbTreatAdd" target="_blank" rel="noopener noreferrer">Order Now</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="cakes">
@@ -124,7 +150,8 @@
 <footer class="nbake-partner-footer"><span class="nbake-footer-left">© 2026 N BAKE. All Rights Reserved.<br>N BAKE · Handcrafted cakes and desserts</span><div class="nbake-footer-partner"><span>Marketing Partner</span><a href="https://www.crownstun.com/" target="_blank" rel="noopener noreferrer" aria-label="CROWNSTUN Strategy Group — Marketing Partner" title="CROWNSTUN Strategy Group"><img src="assets/crownstun-marketing-partner.svg" alt="CROWNSTUN Strategy Group" width="86" height="55" loading="lazy"></a></div><div class="footer-social nbake-footer-right"><a href="https://www.instagram.com/nbake_cakes/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://wa.me/917736342282" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 11.8a8.8 8.8 0 0 1-13 7.8L3 21l1.4-4.6A8.8 8.8 0 1 1 20.8 11.8Z"/><path d="M8.1 7.6c-.8.6-.8 2.4.7 4.5 1.7 2.4 4.8 4 6.3 3.1l1.2-1.3-2.6-1.4-1 1c-1.8-.7-2.8-1.8-3.4-3.2l.8-1.1-1.3-2.5Z" stroke-linejoin="round"/></svg></a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/catalogue.js?v=bakery-separate-cta-20261202"></script>
+<script src="js/catalogue.js?v=bakery-runway-20261202"></script>
+<script src="js/bakery-runway.js?v=1"></script>
 <script src="js/hero.js?v=reset-on-exit-20261202"></script><a id="nbake-whatsapp" href="https://wa.me/917736342282?text=Hello%20N%20BAKE%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes." target="_blank" rel="noopener noreferrer" aria-label="Chat with N BAKE on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-2.7.7.7-2.6-.3-.4A8 8 0 1 1 12 20zm4.5-5.8c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.2l-.8 1c-.2.2-.3.2-.6.1-1.5-.7-2.5-1.5-3.3-2.9-.2-.3 0-.4.1-.6l.6-.7c.1-.2.1-.4 0-.6l-.8-1.8c-.2-.5-.4-.5-.6-.5h-.5c-.3 0-.6.1-.8.4-.3.3-1 1-1 2.3s1 2.6 1.1 2.8c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.7 3.4.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2z"/></svg><span>WhatsApp</span></a>
 <script defer src="js/nbake-music.js?v=6-resume"></script>
 </body>
