@@ -1,0 +1,86 @@
+{
+  "for-her": {
+    "before": 17,
+    "after": 17,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": []
+  },
+  "for-him": {
+    "before": 11,
+    "after": 6,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": [
+      "assets/collections/for-him/midnight-gold.webp",
+      "assets/collections/for-him/chocolate-legend.webp",
+      "assets/collections/for-him/gentlemans-choice.webp",
+      "assets/collections/for-him/cookie-crunch.webp",
+      "assets/collections/for-him/modern-classic.webp"
+    ]
+  },
+  "boys": {
+    "before": 22,
+    "after": 14,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": [
+      "assets/collections/boys/turbo-race.webp",
+      "assets/collections/boys/dino-kingdom.webp",
+      "assets/collections/boys/galaxy-explorer.webp",
+      "assets/collections/boys/football-champion.webp",
+      "assets/collections/boys/construction-crew.webp",
+      "assets/collections/boys/star-shield-hero.webp",
+      "assets/collections/boys/pirate-adventure.webp",
+      "assets/collections/boys/off-road-explorer.webp"
+    ]
+  },
+  "girls": {
+    "before": 24,
+    "after": 24,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": []
+  },
+  "birthday": {
+    "before": 25,
+    "after": 25,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": []
+  },
+  "baby-shower": {
+    "before": 11,
+    "after": 3,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": [
+      "assets/collections/baby-shower/moonlight-baby.webp",
+      "assets/collections/baby-shower/little-blue-boots.webp",
+      "assets/collections/baby-shower/rainbow-elephant.webp",
+      "assets/collections/baby-shower/rocking-horse.webp",
+      "assets/collections/baby-shower/sky-high-teddy.webp",
+      "assets/collections/baby-shower/stork-surprise.webp",
+      "assets/collections/baby-shower/sleepy-teddy.webp",
+      "assets/collections/baby-shower/floral-baby-carriage.webp"
+    ]
+  },
+  "wedding": {
+    "before": 7,
+    "after": 7,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": []
+  },
+  "engagement": {
+    "before": 17,
+    "after": 17,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": []
+  },
+  "anniversary": {
+    "before": 9,
+    "after": 9,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": []
+  },
+  "special-events": {
+    "before": 7,
+    "after": 7,
+    "similar_photo_pairs_removed": [],
+    "additional_designs_archived": []
+  }
+}
