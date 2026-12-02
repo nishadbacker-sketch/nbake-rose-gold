@@ -126,7 +126,7 @@ const occasionLabels=[[[8,"right","Cake Topper","For Her"],[34,"left","Frosting"
 const host=document.getElementById("g-cats");
 occasionSlugs.forEach((slug,i)=>{
  const card=document.createElement("a");card.className="card";card.href="https://www.nbake.in/collection.html?occasion="+encodeURIComponent(slug);card.setAttribute("aria-label",CATS[i].n);
- card.innerHTML='<div class="stage"></div><div class="meta"><h3>'+CATS[i].n+'</h3></div>';host.append(card);
+ card.innerHTML='<div class="stage"></div><div class="meta"><h3>'+CATS[i].n+'</h3><span>Click to Explore More</span></div>';host.append(card);
  const stage=card.querySelector(".stage");stage.style.cssText="position:relative;height:auto;aspect-ratio:3/4;border-radius:8px;overflow:hidden;";
  const original=new Image();original.alt=CATS[i].n;original.src="assets/Occasion-original/"+slug+".png";original.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s;";stage.append(original);
  // Normalize visible photo bounds without changing aspect ratio or clipping.
