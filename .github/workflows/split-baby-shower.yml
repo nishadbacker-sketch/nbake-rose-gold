@@ -1,0 +1,30 @@
+name: Split Baby Shower cake photographs
+on:
+  push:
+    paths:
+      - '.github/workflows/split-baby-shower.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install pillow numpy scipy
+      - name: Split photographs and publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/split-baby-shower.py
+            git add collection.html assets/collections/baby-shower/
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Display eight individual original baby shower cakes and signature cake"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
