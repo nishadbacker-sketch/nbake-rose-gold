@@ -19,15 +19,16 @@ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),phone=window.m
 function mod(i){return (i%N+N)%N;}
 function distance(i){return mod(i-cur+Math.floor(N/2))-Math.floor(N/2);}
 function whatsapp(i){return 'https://wa.me/917736342282?text='+encodeURIComponent('Hello N BAKE, I would like to enquire about '+desserts[i].name+'.');}
-function url(i){return i===0?'brownies-blondies.html':whatsapp(i);}
-function action(el,i){el.href=url(i);el.textContent=i===0?'Explore Collection':'Order Now';if(i===0)el.removeAttribute('target');else el.target='_blank';}
+var collectionPages={"Brownies & Blondies":"brownies-blondies.html","Cupcakes":"cupcakes.html","Cake Pops":"cake-pops.html","Cake Sickle":"cake-sickle.html","Donuts":"donuts.html","Cookies":"cookies.html"};
+function url(i){return collectionPages[desserts[i].name];}
+function action(el,i){el.href=url(i);el.textContent='Explore Collection';el.removeAttribute('target');}
 track.classList.add('is-initial');
 var items=desserts.map(function(d,i){
  var el=document.createElement('button');el.type='button';el.className='nb-runway-item';el.setAttribute('aria-label','Explore '+d.name);
  if(d.img){var img=new Image();img.alt=d.name;img.decoding='async';img.src=d.img;el.append(img);el.bakeryImage=img;}
  else{var art=document.createElement('div');art.className='nb-treat-art';art.setAttribute('aria-hidden','true');el.append(art);el.bakeryAnimation=build(art,d.data,{W:120,k:1.05,g:15,cx:"50%",lab:0,runway:true});}
  track.append(el);
- el.addEventListener('click',function(){if(Date.now()-lastSwipe<350)return;if(d.name==='Brownies & Blondies'){window.location.assign('brownies-blondies.html');return;}window.open(whatsapp(i),'_blank','noopener,noreferrer');});
+ el.addEventListener('click',function(){if(Date.now()-lastSwipe<350)return;window.location.assign(url(i));});
  picker.add(new Option(d.name,String(i)));
  return el;
 });
