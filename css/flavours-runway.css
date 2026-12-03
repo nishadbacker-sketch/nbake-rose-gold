@@ -143,3 +143,21 @@
  #treats #bakery-tray-brownies .nb-runway-stage{height:clamp(382.2px,67.08svh,585px)}
  #treats #bakery-tray-brownies .nb-runway-item{height:65%;width:52%}
 }
+
+/* Approved seven-motion bakery preview; scoped to More from the Bakery only. */
+#treats .nb-bakery-category[data-motion] .nb-runway-track{top:17%;bottom:0;overflow:hidden}
+#treats .nb-bakery-category[data-motion] .nb-runway-item{top:50%;bottom:auto;left:50%;height:65%;width:clamp(110px,28%,285px);transform-origin:center;transition:none!important;will-change:transform,opacity;display:grid;place-items:center}
+#treats .nb-bakery-category[data-motion] .nb-runway-item img{object-fit:contain;object-position:center}
+#treats #bakery-tray-brownies[data-motion] .nb-runway-item{width:clamp(150px,49%,440px);height:73%}
+#treats #bakery-cupcakes[data-motion] .nb-runway-item{height:68%}
+#treats #bakery-cake-pops[data-motion] .nb-runway-item,#treats #bakery-cake-sickle[data-motion] .nb-runway-item{height:76%}
+#treats #bakery-cake-sickle[data-motion] .nb-runway-item{transform-origin:50% 76%}
+#treats #bakery-cookies[data-motion] .nb-runway-item{width:clamp(100px,22%,230px);height:48%}
+#treats .nb-bakery-orbit{position:absolute;left:18%;right:18%;height:45%;top:27%;border:1px solid #8d5a6026;border-radius:50%;pointer-events:none}
+#treats .nb-bakery-pause{margin:5px auto 0;border:1px solid #b9808980;background:transparent;color:#75464c;padding:6px 14px;border-radius:999px;font:inherit;font-size:12px;cursor:pointer}
+#treats .nb-bakery-pause:focus-visible{outline:2px solid #75464c;outline-offset:3px}
+@media(max-width:820px){
+ #treats .nb-bakery-category[data-motion] .nb-runway-item{width:43%;height:64%}
+ #treats #bakery-tray-brownies[data-motion] .nb-runway-item{width:66%}
+ #treats #bakery-cookies[data-motion] .nb-runway-item{width:34%}
+}
