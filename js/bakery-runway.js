@@ -67,37 +67,52 @@ groups.forEach(async function(group){
  function signed(i,k){return mod(i-k+Math.floor(N/2))-Math.floor(N/2);}
  function style(p){return {transform:'translate(-50%,-50%) translate('+p.x+'px,'+p.y+'px) rotate('+(p.r||0)+'deg) scale('+p.s+')',opacity:String(p.o),filter:'blur('+(p.b||0)+'px)'};}
  function pos(d){
-   var w=track.clientWidth,h=track.clientHeight,m=w<620,a=Math.abs(d),sx=Math.sign(d),span=m?w*.24:w*.235;
+   var w=track.clientWidth,h=track.clientHeight,m=w<620,a=Math.abs(d),sx=Math.sign(d),span=m?w*.32:w*.22;
    var p={x:0,y:0,r:0,s:1,o:1,z:10,b:0};
    switch(group.id){
      case 'brownies':return {...p,y:d*h*.66,s:d===0?1:.73,o:d===0?1:0,z:d===0?8:4};
      case 'tray-brownies':return {...p,x:d*w*.56,y:d*h*.45,r:-d*11,s:d===0?1:.68,o:d===0?1:0,z:d===0?9:3};
-     case 'cupcakes':return {...p,x:d*span*.88,y:-Math.min(a,2)*h*.09,r:d*12,s:a===0?1:a===1?.76:.57,o:a>(m?1:2)?0:1,z:10-a};
-     case 'cake-pops':return {...p,x:d*span*.85,y:a===0?-h*.045:Math.sin(d*1.45)*h*.12,r:d*4,s:a===0?1:a===1?.75:.56,o:a>(m?1:2)?0:1,z:10-a};
+     case 'cupcakes':return {...p,x:d*span,y:-Math.min(a,2)*h*.10,r:d*12,s:a===0?1:a===1?.76:.57,o:a>(m?1:2)?0:1,z:10-a};
+     case 'cake-pops':return {...p,x:d*span,y:a===0?0:Math.sin(d*1.45)*h*.10,r:d*4,s:a===0?1:a===1?.75:.56,o:a>(m?1:2)?0:1,z:10-a};
      case 'cake-sickle':return {...p,x:d*w*.42,y:a*h*.07,r:d*36,s:a===0?1:.66,o:d===0?1:0,z:d===0?9:3};
-     case 'donuts':{var theta=d*Math.PI/3.15;return {...p,x:Math.sin(theta)*w*(m?.34:.32),y:(1-Math.cos(theta))*(-h*.16)+h*.09,s:.53+.47*(Math.cos(theta)+1)/2,o:a>(m?1:3)?0:1,z:10-Math.round(a),r:d*10};}
-     case 'cookies':return {...p,x:sx*a*w*.073,y:-d*h*.245,s:a===0?1:a===1?.77:.57,r:d*7,o:a>(m?1:2)?0:1,z:10-a};
+     case 'donuts':{var theta=d*Math.PI/3.15;return {...p,x:Math.sin(theta)*w*(m?.37:.38),y:(1-Math.cos(theta))*(-h*.21)+h*.035,s:a===0?1:a===1?.60:.44,o:a>(m?1:2)?0:1,z:10-Math.round(a),r:d*10};}
+     case 'cookies':return {...p,x:sx*a*w*.20,y:-sx*h*.27,s:a===0?1:.64,r:d*7,o:a>1?0:1,z:10-a};
    }return p;
  }
- function frames(from,to,i,dir){
-   var a=style(from),b=style(to);
-   if(group.id==='cake-pops'&&(from.o||to.o))return [a,style({...to,y:to.y-36,s:to.s*1.025,o:Math.max(from.o,to.o)*.9}),b];
-   if(group.id==='cake-sickle'&&to.o)return [a,style({...to,r:dir*-13}),style({...to,r:dir*5}),b];
-   if(group.id==='cupcakes'&&to.o&&from.o)return [a,style({...to,x:to.x*1.12,y:to.y-20,r:to.r*1.12,s:to.s*.96}),b];
-   if(group.id==='cookies'&&(from.o||to.o))return [a,style({...to,x:to.x+(i%2?1:-1)*30,y:to.y-14,s:to.s*.87}),b];
+ // Keep each transformed product within the usable stage. The inset also
+ // protects its shadow and ensures the full product is visible on narrow screens.
+ function safe(p,el){
+   var w=track.clientWidth,h=track.clientHeight,ew=el.offsetWidth||1,eh=el.offsetHeight||1;
+   if(!w||!h)return p;
+   var margin=Math.min(14,w*.035,h*.055),angle=Math.abs(p.r||0)*Math.PI/180;
+   var bw=Math.abs(Math.cos(angle))*ew+Math.abs(Math.sin(angle))*eh;
+   var bh=Math.abs(Math.sin(angle))*ew+Math.abs(Math.cos(angle))*eh;
+   var s=Math.min(p.s,(w-2*margin)/bw,(h-2*margin)/bh);
+   var limX=Math.max(0,(w-bw*s)/2-margin),limY=Math.max(0,(h-bh*s)/2-margin);
+   return {...p,s:s,x:Math.max(-limX,Math.min(limX,p.x)),y:Math.max(-limY,Math.min(limY,p.y))};
+ }
+ function frames(from,to,i,dir,el){
+   var frame=p=>style(safe(p,el));
+   var a=frame(from),b=frame(to);
+   if(group.id==='cake-pops'&&(from.o||to.o))return [a,frame({...to,y:to.y-36,s:to.s*1.025,o:Math.max(from.o,to.o)*.9}),b];
+   if(group.id==='cake-sickle'&&to.o)return [a,frame({...to,r:dir*-13}),frame({...to,r:dir*5}),b];
+   if(group.id==='cupcakes'&&to.o&&from.o)return [a,frame({...to,x:to.x*1.12,y:to.y-20,r:to.r*1.12,s:to.s*.96}),b];
+   if(group.id==='cookies'&&(from.o||to.o))return [a,frame({...to,x:to.x+(i%2?1:-1)*30,y:to.y-14,s:to.s*.87}),b];
    return [a,b];
  }
  function render(old,animate,dir){
    if(typeof old!=='number')old=cur;
    animations.forEach(a=>a.cancel());animations=[];
+   picker.value=String(cur);name.textContent=products[cur].name;note.textContent=products[cur].note;order.href=products[cur].url;
+   var tag=stage.querySelector('.nb-flavour-tag');if(tag)track.style.top=Math.max(64,tag.offsetTop+tag.offsetHeight+12)+'px';
    items.forEach(function(el,i){
-     var fd=signed(i,old),td=signed(i,cur),f=pos(fd),t=pos(td);
+     var fd=signed(i,old),td=signed(i,cur),f=safe(pos(fd),el),t=safe(pos(td),el);
      Object.assign(el.style,style(t));el.style.zIndex=String(t.z);el.style.pointerEvents=t.o?'auto':'none';
      el.dataset.off=t.o?'0':'1';el.tabIndex=t.o?0:-1;el.setAttribute('aria-hidden',t.o?'false':'true');el.setAttribute('aria-current',td===0?'true':'false');
      if(!animate||reduced.matches||(!f.o&&!t.o)||!el.animate)return;
      if(Math.abs(fd-td)>N/2)f={...t,o:0};
      var delay=group.id==='cake-pops'?Math.min(Math.abs(td),2)*90:0;
-     animations.push(el.animate(frames(f,t,i,dir),{duration:duration-delay,delay:delay,easing:'cubic-bezier(.22,.8,.24,1)',fill:'backwards'}));
+     animations.push(el.animate(frames(f,t,i,dir,el),{duration:duration-delay,delay:delay,easing:'cubic-bezier(.22,.8,.24,1)',fill:'backwards'}));
    });
    picker.value=String(cur);name.textContent=products[cur].name;note.textContent=products[cur].note;order.href=products[cur].url;
  }
