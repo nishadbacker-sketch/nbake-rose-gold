@@ -57,7 +57,7 @@ groups.forEach(async function(group){
  el.addEventListener('click',function(){if(Date.now()-lastSwipe<350)return;go(i,true);});
  track.append(el);return el;});
  // Seven distinct motion styles, adapted from the approved standalone preview.
- var duration=1200,dwell=3000,paused=false,animations=[];
+ var duration=1200,dwell=1000,paused=false,animations=[];
  var motionNames={brownies:'Floating Reveal','tray-brownies':'Diagonal Showcase',cupcakes:'Royal Fan','cake-pops':'Dancing Wave','cake-sickle':'Pendulum Reveal',donuts:'Circular Orbit',cookies:'Floating Tower'};
  root.dataset.motion=group.id;
  var pause=document.createElement('button');pause.type='button';pause.className='nb-bakery-pause';pause.textContent='Pause animation';pause.setAttribute('aria-pressed','false');pause.setAttribute('aria-label','Pause '+group.title+' animation');
