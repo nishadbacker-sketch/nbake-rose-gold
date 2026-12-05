@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.nbake.in/sitemap.xml
+Sitemap: https://www.nbake.in/image-sitemap.xml
