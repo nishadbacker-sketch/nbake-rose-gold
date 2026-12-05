@@ -1,0 +1,17 @@
+# N BAKE: canonical hostname and legacy Google Sites URLs
+RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://www.nbake.in/ [R=301,L,NE,QSD]
+RewriteRule ^home/?$ https://www.nbake.in/ [R=301,L,NE,QSD]
+RewriteRule ^home/her/?$ https://www.nbake.in/collection.html?occasion=for-her [R=301,L,NE]
+RewriteRule ^home/him/?$ https://www.nbake.in/collection.html?occasion=for-him [R=301,L,NE]
+RewriteRule ^home/boys/?$ https://www.nbake.in/collection.html?occasion=boys [R=301,L,NE]
+RewriteRule ^home/girls/?$ https://www.nbake.in/collection.html?occasion=girls [R=301,L,NE]
+RewriteRule ^home/baby-shower/?$ https://www.nbake.in/collection.html?occasion=baby-shower [R=301,L,NE]
+RewriteRule ^birthday/?$ https://www.nbake.in/collection.html?occasion=birthday [R=301,L,NE]
+RewriteRule ^wedding/?$ https://www.nbake.in/collection.html?occasion=wedding [R=301,L,NE]
+RewriteRule ^wedding/engagement/?$ https://www.nbake.in/collection.html?occasion=engagement [R=301,L,NE]
+RewriteRule ^wedding/anniversary/?$ https://www.nbake.in/collection.html?occasion=anniversary [R=301,L,NE]
+RewriteRule ^events/?$ https://www.nbake.in/collection.html?occasion=special-events [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^nbake\.in$ [NC]
+RewriteRule ^ https://www.nbake.in%{REQUEST_URI} [R=301,L,NE]
